@@ -29,8 +29,8 @@
   the number of units in the block. With matched pairs
   [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
   uses zeta = 2 alone. Through 0.2.25 the default was three values, the
-  same in every block. Results from the default call therefore change.
-  See “Choosing s” in
+  same in every block. A call that gives no `s` can therefore return a
+  different p-value and different limits. See “Choosing s” in
   [`?cmrss`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md).
 - [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
   has a new argument, `tied_share`, for outcomes in which many units
