@@ -14,7 +14,8 @@ min_p_multiple_rank_sum(
   methods.list,
   Z.perm = NULL,
   nperm,
-  stat.null.mult = NULL
+  stat.null.mult = NULL,
+  ind.sort.treat = NULL
 )
 ```
 
@@ -50,7 +51,17 @@ min_p_multiple_rank_sum(
 
 - stat.null.mult:
 
-  Optional pre-computed null distribution matrix.
+  Optional pre-computed null distribution: a matrix with one row for
+  each statistic, or a list from
+  [`null_stats_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/null_stats_cre.md).
+
+- ind.sort.treat:
+
+  Optional indices of the treated units in increasing order of their
+  outcomes, from
+  [`sort_treat()`](https://bowers-illinois-edu.github.io/CMRSS/reference/sort_treat.md).
+  A caller that tests many hypotheses on the same data sorts once and
+  passes the order.
 
 ## Value
 

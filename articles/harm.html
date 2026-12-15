@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.24</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.26</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -194,11 +194,13 @@ assignments and 0.01.</p>
 <span>                nperm <span class="op">=</span> <span class="va">nperm</span>, tol <span class="op">=</span> <span class="va">tol</span><span class="op">)</span></span>
 <span><span class="va">helped</span></span>
 <span><span class="co">#&gt; cmrss: completely randomized experiment, 200 units, 100 treated</span></span>
-<span><span class="co">#&gt; Polynomial scores with parameters 2, 11, 66; 1000 simulated assignments</span></span>
-<span><span class="co">#&gt; With 97.5 percent confidence, at least 18 of 200 units have effects on y above 0.</span></span>
+<span><span class="co">#&gt; Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100</span></span>
+<span><span class="co">#&gt; 1000 simulated assignments</span></span>
+<span><span class="co">#&gt; With 97.5 percent confidence, at least 17 of 200 units have effects on y above 0.</span></span>
 <span><span class="va">harmed</span></span>
 <span><span class="co">#&gt; cmrss: completely randomized experiment, 200 units, 100 treated</span></span>
-<span><span class="co">#&gt; Polynomial scores with parameters 2, 11, 66; 1000 simulated assignments</span></span>
+<span><span class="co">#&gt; Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100</span></span>
+<span><span class="co">#&gt; 1000 simulated assignments</span></span>
 <span><span class="co">#&gt; With 97.5 percent confidence, at least 7 of 200 units have effects on -y above 0.</span></span>
 <span><span class="va">n_harmed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">harmed</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">n_helped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">helped</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
@@ -211,13 +213,13 @@ the treated units and the control units separately, each at half of
 positive effects on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math>,
 so at least 7 units were harmed. Analyzing <code>y</code>, we find at
-least 18 helped units. A helped unit was not harmed, so at most
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>18</mn><mo>=</mo><mn>182</mn></mrow><annotation encoding="application/x-tex">200 - 18 = 182</annotation></semantics></math>
-units could have been harmed. These 182 units are every unit not shown
+least 17 helped units. A helped unit was not harmed, so at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>17</mn><mo>=</mo><mn>183</mn></mrow><annotation encoding="application/x-tex">200 - 17 = 183</annotation></semantics></math>
+units could have been harmed. These 183 units are every unit not shown
 to be helped. They include the harmed units, the unaffected units, and
 helped units that the data could not detect.</p>
 <p>With 95 percent confidence, then, the number of harmed units is
-between 7 and 182. The true number, 40, lies in that range. The range
+between 7 and 183. The true number, 40, lies in that range. The range
 spans most of the 200 units, because we never see a unit’s treated and
 control outcomes together. The lower end still answers the council
 member. At least 7 units were made worse off, although the average
@@ -233,7 +235,7 @@ above 0:</p>
 <span><span class="va">first</span> <span class="op">&lt;-</span> <span class="va">b</span><span class="op">[</span><span class="va">b</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="op">]</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
 <span><span class="va">first</span></span>
 <span><span class="co">#&gt;       k proportion lower</span></span>
-<span><span class="co">#&gt; 194 194       0.97  0.05</span></span></code></pre></div>
+<span><span class="co">#&gt; 194 194       0.97   0.1</span></span></code></pre></div>
 <p>There k = 194, so the count is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>194</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">200 - 194 + 1 = 7</annotation></semantics></math>
 harmed units.</p>
@@ -244,10 +246,11 @@ harmed units.</p>
 analysis. A plot of both lists shows what we can say about every sorted
 effect, not only whether it is above or below 0.</p>
 <p>Both analyses used the default rank statistics of
-<code><a href="../reference/cmrss.html">cmrss()</a></code>: polynomial rank scores with zeta = 2, 11, 66,
-combined into one test. The section “Choosing s” of the <a href="https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.html#choosing-s"><code>cmrss()</code>
+<code><a href="../reference/cmrss.html">cmrss()</a></code>: polynomial rank scores with zeta = 1.01, 1.58,
+2.8, 5.39, 10.88, 22.55, 47.34, 100, combined into one test. The section
+“Choosing s” of the <a href="https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.html#choosing-s"><code>cmrss()</code>
 documentation</a> explains how <code><a href="../reference/cmrss.html">cmrss()</a></code> chooses these values
-from the numbers of treated and control units.</p>
+from the number of units.</p>
 <p>For the k-th smallest effect,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><annotation encoding="application/x-tex">\tau_{(k)}</annotation></semantics></math>,
 the analysis of <code>y</code> gives a lower bound,
@@ -287,8 +290,13 @@ k.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="cn">NA</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">n</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">finite</span><span class="op">)</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>,</span>
 <span>       xlab <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">unit</span>, <span class="st">"sorted from smallest to largest effect (k)"</span><span class="op">)</span>,</span>
 <span>       ylab <span class="op">=</span> <span class="va">ylab</span><span class="op">)</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">zeta</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/graphics/title.html" class="external-link">title</a></span><span class="op">(</span>main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Polynomial rank scores, zeta ="</span>,</span>
-<span>                                         <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">zeta</span>, collapse <span class="op">=</span> <span class="st">", "</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="co"># With blocks, cmrss() keeps one set of values of zeta for each block.</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">is.list</a></span><span class="op">(</span><span class="va">zeta</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">zeta_text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">zeta</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="st">"values of zeta in each site"</span><span class="op">)</span></span>
+<span>  <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>    <span class="va">zeta_text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"zeta ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">zeta</span>, collapse <span class="op">=</span> <span class="st">", "</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">zeta</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/graphics/title.html" class="external-link">title</a></span><span class="op">(</span>main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Polynomial rank scores,"</span>, <span class="va">zeta_text</span><span class="op">)</span>,</span>
 <span>                            font.main <span class="op">=</span> <span class="fl">1</span>, cex.main <span class="op">=</span> <span class="fl">0.9</span>, line <span class="op">=</span> <span class="fl">1.6</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis</a></span><span class="op">(</span><span class="fl">1</span>, at <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/pretty.html" class="external-link">pretty</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/pretty.html" class="external-link">pretty</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/pretty.html" class="external-link">pretty</a></span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="op">&lt;</span> <span class="va">n</span><span class="op">]</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0</span>, lty <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span></span>
@@ -334,16 +342,16 @@ k.</p>
 <p><img src="harm_files/figure-html/sim-plot-1.png" class="r-plt" alt="Lower and upper 95 percent bounds for each of the 200 sorted effects in the simulation, with the true sorted effects as a grey line." width="672"></p>
 <p>Four readings of the plot, each with the arithmetic behind it:</p>
 <ul>
-<li>The open circle is at k = 183, where the lower bound first rises
-above 0. The effects at positions 183 through 200 are all above 0, so at
+<li>The open circle is at k = 184, where the lower bound first rises
+above 0. The effects at positions 184 through 200 are all above 0, so at
 least
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>183</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">200 - 183 + 1 = 18</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>184</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">200 - 184 + 1 = 17</annotation></semantics></math>
 units were helped.</li>
 <li>The filled circle is at k = 7, the last position where the upper
 bound is below 0. The effects at positions 1 through 7 are all below 0,
 so at least 7 units were harmed.</li>
 <li>Between the circles, each interval from the solid line to the dashed
-line contains 0. For those 175 positions we cannot tell from these data
+line contains 0. For those 176 positions we cannot tell from these data
 whether the effect is positive, negative, or zero.</li>
 <li>The grey line is the true sorted effects. It is at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math>
@@ -391,11 +399,13 @@ each.</p>
 <span><span class="co">#&gt; and confidence bounds (see https://github.com/davidk91919/CMRSS/issues/5).</span></span>
 <span><span class="va">t_helped</span></span>
 <span><span class="co">#&gt; cmrss: block-randomized experiment, 233 units, 164 treated</span></span>
-<span><span class="co">#&gt; Polynomial scores with parameters 2, 11, 59; 1000 simulated assignments</span></span>
-<span><span class="co">#&gt; With 97.5 percent confidence, at least 63 of 233 units have effects on gain above 0.</span></span>
+<span><span class="co">#&gt; Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span></span>
+<span><span class="co">#&gt; 1000 simulated assignments</span></span>
+<span><span class="co">#&gt; With 97.5 percent confidence, at least 65 of 233 units have effects on gain above 0.</span></span>
 <span><span class="va">t_harmed</span></span>
 <span><span class="co">#&gt; cmrss: block-randomized experiment, 233 units, 164 treated</span></span>
-<span><span class="co">#&gt; Polynomial scores with parameters 2, 11, 59; 1000 simulated assignments</span></span>
+<span><span class="co">#&gt; Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span></span>
+<span><span class="co">#&gt; 1000 simulated assignments</span></span>
 <span><span class="co">#&gt; With 97.5 percent confidence, at least 0 of 233 units have effects on -gain above 0.</span></span>
 <span><span class="va">t_n_helped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">t_helped</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">t_n_harmed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">t_harmed</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
@@ -403,14 +413,16 @@ each.</p>
 <code>gain</code>. <code><a href="../reference/cmrss.html">cmrss()</a></code> ranks tied outcomes by their
 order in the data frame. With this many ties, a different order of the
 rows could give somewhat different bounds.</p>
-<p>With 95 percent confidence, at least 63 teachers gained from the
+<p>With 95 percent confidence, at least 65 teachers gained from the
 program. Analyzing <code>-gain</code>, we cannot show that any teacher
 was harmed. A failure to show harm is not evidence that no teacher was
-harmed. From the analysis of <code>gain</code>, as many as 233 - 63 =
-170 teachers could have been harmed.</p>
+harmed. From the analysis of <code>gain</code>, as many as 233 - 65 =
+168 teachers could have been harmed.</p>
 <p>The same plot for the teachers, analyzed within sites, shows which
 sorted effects we can place above or below 0. These analyses also used
-the default polynomial rank scores, here with zeta = 2, 11, 59.</p>
+the default polynomial rank scores. Each site has its own set of values
+of zeta, from 1.01 to the number of teachers in the site, with 7 values
+in every site.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">t_lower</span> <span class="op">&lt;-</span> <span class="va">t_helped</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span></span>
 <span><span class="va">t_upper</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">t_harmed</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span><span class="op">)</span></span>
@@ -419,8 +431,8 @@ the default polynomial rank scores, here with zeta = 2, 11, 59.</p>
 <span>                       mark_k <span class="op">=</span> <span class="va">k_example</span>,</span>
 <span>                       ylab <span class="op">=</span> <span class="st">"95% bounds on the k-th smallest effect on gain"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="harm_files/figure-html/teachers-plot-1.png" class="r-plt" alt="Lower and upper 95 percent bounds for each of the 233 sorted effects of the professional development program on gain." width="672"></p>
-<p>The open circle is at k = 171. The lower bound first rises above 0
-there, so at least 233 - 171 + 1 = 63 teachers (27 percent) gained from
+<p>The open circle is at k = 169. The lower bound first rises above 0
+there, so at least 233 - 169 + 1 = 65 teachers (28 percent) gained from
 the program. The bound also says how much they gained. The triangle is
 at k = 200. There the lower bound is 10 points, so the 200th smallest
 effect is at least 10 points. The effects at positions 200 through 233
@@ -490,7 +502,7 @@ counts above, where we found at least 7 harmed units.</p>
 <p>The p-value is 1. We do not reject the hypothesis that no teacher was
 harmed. That agrees with the plot, where no upper bound fell below 0. As
 before, a large p-value is not evidence that no teacher was harmed: from
-the analysis of gain, as many as 170 teachers could have been.</p>
+the analysis of gain, as many as 168 teachers could have been.</p>
 <div class="section level3">
 <h3 id="the-same-test-with-the-packages-p-value-functions">The same test with the package’s p-value functions<a class="anchor" aria-label="anchor" href="#the-same-test-with-the-packages-p-value-functions"></a>
 </h3>
@@ -524,13 +536,15 @@ exactly these arguments.</p>
 <p>For a block-randomized experiment the function is
 <code><a href="../reference/pval_comb_block.html">pval_comb_block()</a></code>. It counts k over the treated units only,
 so the largest treated effect is <code>k = sum(Z)</code>, and it needs
-one list of score specifications per block for each statistic.</p>
+one list of score specifications per block for each statistic.
+<code><a href="../reference/cmrss.html">cmrss()</a></code> kept one set of values of zeta for each site.
+Statistic h uses the h-th value of each site’s set.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="va">electric_teachers</span></span>
-<span><span class="va">n_sites</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Site</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">ml_sites</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">t_no_harm</span><span class="op">$</span><span class="va">s</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n_sites</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">b</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"Polynomial"</span>, r <span class="op">=</span> <span class="va">s</span>, std <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="va">t_no_harm</span><span class="op">$</span><span class="va">s</span>    <span class="co"># one set of values of zeta for each site</span></span>
+<span><span class="va">ml_sites</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">sets</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">sets</span>, <span class="kw">function</span><span class="op">(</span><span class="va">zeta</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"Polynomial"</span>, r <span class="op">=</span> <span class="va">zeta</span><span class="op">[</span><span class="va">h</span><span class="op">]</span>, std <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pval_comb_block.html">pval_comb_block</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">TxAny</span>, <span class="op">-</span><span class="va">d</span><span class="op">$</span><span class="va">gain</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">TxAny</span><span class="op">)</span>, c <span class="op">=</span> <span class="fl">0</span>,</span>
@@ -542,7 +556,7 @@ one list of score specifications per block for each statistic.</p>
 <span><span class="co">#&gt; change p-values and confidence bounds (see</span></span>
 <span><span class="co">#&gt; https://github.com/davidk91919/CMRSS/issues/5).</span></span>
 <span><span class="co">#&gt;   p.value test.stat </span></span>
-<span><span class="co">#&gt;  1.000000 -4.168928</span></span></code></pre></div>
+<span><span class="co">#&gt;  1.000000 -5.789524</span></span></code></pre></div>
 <p>The result gives the p-value and the observed test statistic. The
 p-value of 1 agrees with the result from <code><a href="../reference/cmrss.html">cmrss()</a></code> above.</p>
 <p><code>set = "treat"</code> in place of <code>set = "all"</code> tests
@@ -573,11 +587,14 @@ With s = 2 the score is proportional to the rank, so every rank counts.
 With a large s nearly all the score sits on the few largest outcomes.
 With a small s the combined test has more power against effects shared
 by most units. With a large s it has more power against large effects in
-a few units. The default combines three values of s, from 2 up to a
-maximum set by the numbers of treated and control units. In the
-simulation above they were 2, 11, 66. The section “Choosing s” in
-<code><a href="../reference/cmrss.html">?cmrss</a></code> gives the rule, the simulations behind it, and the
-alternative Stephenson scores (<code>scores = "stephenson"</code>).</p>
+a few units. The default combines values of s from 1.01 up to n / 2, or
+up to a site’s size within sites. It uses as few values as keep the
+statistic at every s in between at a correlation of at least 0.98 with
+the statistic at one of them, when no unit has an effect. In the
+simulation above they were 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34,
+100. The section “Choosing s” in <code><a href="../reference/cmrss.html">?cmrss</a></code> gives the rule, the
+simulations behind it, and the alternative Stephenson scores
+(<code>scores = "stephenson"</code>).</p>
 <p>The method is built for outcomes that take many different values.
 With a binary outcome, every observed outcome is 0 or 1, so each unit is
 tied with every other unit that has the same value. The order of the

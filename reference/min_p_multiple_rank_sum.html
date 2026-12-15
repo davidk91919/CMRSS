@@ -9,7 +9,7 @@ of tail probabilities."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.24</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.26</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +54,8 @@ of tail probabilities.</p>
 <span>  <span class="va">methods.list</span>,</span>
 <span>  Z.perm <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">nperm</span>,</span>
-<span>  stat.null.mult <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  stat.null.mult <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ind.sort.treat <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -91,7 +92,14 @@ of tail probabilities.</p>
 
 
 <dt id="arg-stat-null-mult">stat.null.mult<a class="anchor" aria-label="anchor" href="#arg-stat-null-mult"></a></dt>
-<dd><p>Optional pre-computed null distribution matrix.</p></dd>
+<dd><p>Optional pre-computed null distribution: a matrix
+with one row for each statistic, or a list from <code><a href="null_stats_cre.html">null_stats_cre()</a></code>.</p></dd>
+
+
+<dt id="arg-ind-sort-treat">ind.sort.treat<a class="anchor" aria-label="anchor" href="#arg-ind-sort-treat"></a></dt>
+<dd><p>Optional indices of the treated units in increasing
+order of their outcomes, from <code><a href="sort_treat.html">sort_treat()</a></code>. A caller that tests
+many hypotheses on the same data sorts once and passes the order.</p></dd>
 
 </dl></div>
     <div class="section level2">

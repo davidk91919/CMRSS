@@ -26,6 +26,7 @@ cmrss(
   set = "all",
   scores = c("polynomial", "stephenson"),
   s = NULL,
+  tied_share = NULL,
   alpha = 0.05,
   nperm = 10^4,
   tol = 0.01,
@@ -83,13 +84,31 @@ cmrss(
   Score parameters, one rank statistic per value; the test combines
   them. They are zeta for polynomial scores and s for Stephenson scores.
   The default depends on the design and is described in the section
-  "Choosing s" below. With Stephenson scores, an s above a block's size
-  is lowered to that size; polynomial scores are never 0 and need no
-  change.
+  "Choosing s" below. With polynomial scores in a block-randomized
+  experiment the default is a list with one set of values of zeta for
+  each block. Values that the user gives are used in every block. With
+  Stephenson scores, an s above a block's size is lowered to that size.
+  Polynomial scores are never 0 and need no change.
+
+- tied_share:
+
+  With the default polynomial scores, the share b of the units at the
+  lowest outcome that sets the lowest value of zeta: one number from 0
+  to 1, or, in a block-randomized experiment, one number for each block,
+  with the block labels as names, or without names in the order of the
+  levels of the block when it is a factor and of its sorted labels
+  otherwise. The default, `NULL`, starts every set at 1.01. `cmrss()`
+  does not compute b from the outcomes. It warns, with a warning of
+  class `"cmrss_tied_share_warning"`, when the observed share would
+  raise the lowest value of zeta, and the warning gives the value to
+  copy. See the section "Choosing s" for when the test keeps its level
+  with a b taken from the observed outcomes. `tied_share` is not used
+  when `s` is given or with `scores = "stephenson"`.
 
 - alpha:
 
-  One minus the confidence level. Also enters the default `s`.
+  One minus the confidence level. With `scores = "stephenson"` it also
+  enters the default `s`.
 
 - nperm:
 
@@ -110,26 +129,103 @@ cmrss(
 An object of class `"cmrss"`: a list with `bounds`, a data frame with
 one row per sorted effect in `set` (columns `k`, `proportion`, `lower`),
 `test` (when `quantile` is given: `k`, `c`, `p.value`), and the settings
-used.
+used. Among them `s` holds the values of zeta or s, a list with one set
+for each block when the default polynomial scores are used in a
+block-randomized experiment, and `tied_share` holds the share that
+`cmrss()` used for each block: the argument `tied_share`, or 0 in every
+block when the argument is `NULL`.
 
 ## Choosing s
 
 A polynomial rank statistic with parameter s gives the unit at rank r,
 counting from the smallest outcome, the score (r/(n + 1))^(s - 1), and
-sums the scores of the treated units. Write u = r/(n + 1). The top 1/s
-of the ranks carry about the fraction 1 - (1 - 1/s)^s of the total
-score: 0.75 at s = 2, and no less than 1 - 1/e = 0.63 for any s. So s =
-2, whose score is proportional to the rank and gives the Wilcoxon
-statistic, detects effects shared by most units, and a large s detects
-large effects confined to a few units. A Stephenson score with the same
-s, choose(r - 1, s - 1), divided by the top unit's score, is the product
-of (r - j)/(n - j) over j = 1, ..., s - 1, which is close to
-(r/n)^(s - 1) when r is much larger than s. So the two families put
-nearly the same relative weight on each rank in large samples.
+sums the scores of the treated units. The paper behind this package
+writes this parameter zeta. Write u = r/(n + 1). The top 1/s of the
+ranks carry about the fraction 1 - (1 - 1/s)^s of the total score: 0.75
+at s = 2, and no less than 1 - 1/e = 0.63 for any s. So s = 2, whose
+score is proportional to the rank and gives the Wilcoxon statistic,
+detects effects shared by most units, and a large s detects large
+effects confined to a few units. A Stephenson score with the same s,
+choose(r - 1, s - 1), divided by the top unit's score, is the product of
+(r - j)/(n - j) over j = 1, ..., s - 1, which is close to (r/n)^(s - 1)
+when r is much larger than s. So the two families put nearly the same
+relative weight on each rank in large samples.
 
-The default uses three values: 2, s_max, and their geometric middle,
-sqrt(2 x s_max) rounded to an integer. s_max depends on the number of
-treated units, m, and the number of units, n, through two steps.
+With polynomial scores the default values of zeta run from a lowest
+value to a highest value. The highest is n / 2 in a completely
+randomized experiment and the block's size in a block-randomized one.
+The lowest is 1.01, unless the user gives in `tied_share` a share b of
+the units at the lowest outcome. Then the lowest is (1 + 1 / log(1 / b))
+/ 2 when that is above 1.01, which happens when b is above 0.375: it is
+1.48 when b = 0.6 and 2.74 when b = 0.8. Between the two ends the values
+are spaced so that 2 zeta - 1 grows by the same ratio from each value to
+the next, and there are as few values as keep that ratio at or below
+2.24. Under no effect, the statistics at two values of zeta have a
+correlation over the random assignments that falls as their ratio of 2
+zeta - 1 grows. With the ratio at or below 2.24, every value of zeta
+between the lowest and the highest has correlation at least 0.98 with
+the statistic at some value in the set, so a value added between them
+would nearly repeat a statistic already present. Each value is then
+rounded to two decimals, because `cmrss()` computes the scores without
+rounding error only for a zeta with at most three decimals. With 30
+units the default is 1.01, 1.5, 2.45, 4.3, 7.92, and 15. With 200 units
+it is 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, and 100. With 200
+units and `tied_share = 0.6` it is 1.48, 2.61, 5.07, 10.37, 21.82,
+46.56, and 100.
+
+`cmrss()` does not take b from the observed outcomes on its own, because
+of what we can prove about the level of the test. Under the hypothesis
+that the k-th smallest effect is at most c, some units can have effects.
+The observed outcomes then depend on the random assignment, and so does
+the share of units at the lowest observed outcome. A set of values of
+zeta computed from that share would differ from one assignment to
+another. The proof that the combined test rejects a true hypothesis with
+probability at most `alpha` uses the same set at every assignment. We
+have small experiments in which a set computed from the observed share
+gave P(p \<= 37/252) = 38/252 and P(p \<= 90/924) = 95/924. So the
+default starts at 1.01 whatever the outcomes are. When more than 38
+percent of the units have the lowest outcome, a set that starts higher
+has more power in our simulations: with 80 percent of the units at the
+lowest outcome, the set that starts at 1.01 had about 5 percentage
+points less power than the best set. `cmrss()` then warns and gives the
+share, the lowest value of zeta for that share, and the value of
+`tied_share` that selects it. A user who sets `tied_share` from the
+observed outcomes has a test whose level we have proved only when
+treatment moves no unit onto or off the lowest outcome: for example,
+when the lowest outcome is a floor, such as 0 for earnings, that
+treatment neither lifts a unit from nor drops a unit to. A user who
+knows the share before seeing the outcomes, from the design or from
+earlier data, can give it without that condition.
+
+When the lowest value would reach or pass the highest, the set is the
+highest value alone. With 10 units and `tied_share = 0.9`, (1 + 1 /
+log(1 / 0.9)) / 2 = 5.25, which passes n / 2 = 5, so the set is 5 alone.
+A completely randomized experiment of 2 units is one pair: with one unit
+treated, every increasing score gives the same test, and the set is zeta
+= 2.
+
+In a block-randomized experiment each block has its own set, from its
+own lowest value to its size, and the share b in `tied_share` is the
+block's own. Every block gets the same number of values, the most that
+any block needs, and statistic h adds the h-th value of each block's
+set. A block whose set is its highest value alone repeats that value.
+When every block has 2 units, a design of matched pairs, the treated
+unit of each pair has rank 1 or 2 within its pair, so every value of
+zeta gives the sign test, and `cmrss()` uses zeta = 2 alone. Pairs mixed
+with larger blocks keep the full set.
+[`print()`](https://rdrr.io/r/base/print.html) reports the number of
+values and names each block whose set does not run from 1.01 to its
+size.
+
+`cmrss()` uses the same values of zeta for the treated and the control
+units: with `set = "control"`, and in the control half of `set = "all"`,
+`tied_share` and the warning still refer to the lowest value of the
+outcome as given in the formula.
+
+With `scores = "stephenson"` the default uses three values: 2, s_max,
+and their geometric middle, sqrt(2 x s_max) rounded to an integer. s_max
+depends on the number of treated units, m, and the number of units, n,
+through two steps.
 
 First, q_min is the fewest treated units whose effects could be detected
 at level `alpha`. Suppose only q treated units respond, their effects
@@ -161,18 +257,20 @@ changing.
 
 In a block-randomized experiment q_min and s_max are computed from the
 total n and the total m, and the same values of s are used in every
-block. A polynomial score is never 0, so a block smaller than s keeps
-every unit in the statistic. With a large s almost all of the block's
-weight sits on its top unit: in a block of 5 with s = 80, the top unit
-scores (5/6)^79 = 6 x 10^-7 and the next unit (4/6)^79 = 1 x 10^-14. A
-Stephenson score with s above the block's size would be 0 for every unit
-in the block, so with `scores = "stephenson"` such an s is lowered to
-the block's size n_b. The score choose(r - 1, n_b - 1) is then 1 for the
-top rank and 0 below it, so the block counts toward the statistic
-exactly when its highest outcome belongs to a treated unit.
+block. A Stephenson score with s above the block's size would be 0 for
+every unit in the block, so such an s is lowered to the block's size
+n_b. The score choose(r - 1, n_b - 1) is then 1 for the top rank and 0
+below it, so the block counts toward the statistic exactly when its
+highest outcome belongs to a treated unit. A polynomial score is never
+0, so a value of zeta that the user gives keeps every unit of a small
+block in the statistic. With a large zeta almost all of the block's
+weight sits on its top unit: in a block of 5 with zeta = 80, the top
+unit scores (5/6)^79 = 6 x 10^-7 and the next unit (4/6)^79 = 1 x
+10^-14.
 
-Why three values. The combined test rejects when the smallest of the
-separate p-values is at or below a cutoff, the 5th percentile (for
+The default combines several values because of how the combined test
+works. The combined test rejects when the smallest of the separate
+p-values is at or below a cutoff, the 5th percentile (for
 `alpha = 0.05`) of that smallest p-value over random assignments under
 no effect. With one statistic the cutoff is `alpha`. Each added
 statistic can only lower the cutoff, and that is the only way it can
@@ -204,10 +302,12 @@ cutoff.
 Three values came within 0.02 of the seven-value grid in every scenario.
 Two values lost 0.79 - 0.71 = 0.08 when 40 units responded, because no
 value near the best s for that scenario, about 10, was present. Relative
-to s = 2 alone, the three-value default gave up 0.79 - 0.72 = 0.07 when
-every unit responded and gained 0.60 - 0.15 = 0.45 when 10 responded.
-Stephenson scores with the same s values, on the same simulated data,
-had power within 0.01 of these in every cell.
+to s = 2 alone, the three values 2, 13, and 80 gave up 0.79 - 0.72 =
+0.07 when every unit responded and gained 0.60 - 0.15 = 0.45 when 10
+responded. Stephenson scores with the same s values, on the same
+simulated data, had power within 0.01 of these in every cell. These
+simulations compared the sets in the table, which came before the
+default for polynomial scores described above.
 
 These numbers come from one outcome distribution, effects that are
 either large or zero, and the null of no effect rather than the quantile
@@ -231,8 +331,9 @@ fit <- cmrss(gain ~ TxAny, data = electric_teachers, set = "treat",
 #> Warning: 29 of 233 units (12 percent) share the outcome value 10. Tied outcomes are ranked by their order in the data, so reordering the rows can change p-values and confidence bounds (see https://github.com/davidk91919/CMRSS/issues/5). 
 fit
 #> cmrss: completely randomized experiment, 233 units, 164 treated
-#> Polynomial scores with parameters 2, 12, 72; 500 simulated assignments
-#> With 95 percent confidence, at least 73 of 164 treated units have effects on gain above 0.
+#> Polynomial scores with 8 values of zeta from 1.01 to 116.5: 1.01, 1.61, 2.9, 5.72, 11.83, 25.11, 53.93, 116.5
+#> 500 simulated assignments
+#> With 95 percent confidence, at least 79 of 164 treated units have effects on gain above 0.
 head(fit$bounds)
 #>   k  proportion lower
 #> 1 1 0.006097561  -Inf
@@ -258,7 +359,8 @@ if (requireNamespace("highs", quietly = TRUE)) {
 }
 #> Warning: 29 of 233 units (12 percent) share the outcome value 10. Tied outcomes are ranked by their order in the data, so reordering the rows can change p-values and confidence bounds (see https://github.com/davidk91919/CMRSS/issues/5). 
 #> cmrss: block-randomized experiment, 233 units, 164 treated
-#> Polynomial scores with parameters 2, 12, 72; 500 simulated assignments
-#> With 95 percent confidence, at least 44 of 164 treated units have effects on gain above 0.
+#> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
+#> 500 simulated assignments
+#> With 95 percent confidence, at least 43 of 164 treated units have effects on gain above 0.
 # }
 ```

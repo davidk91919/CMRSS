@@ -110,11 +110,13 @@ harmed <- cmrss(-y ~ z, data = sim, set = "all", alpha = 0.025,
                 nperm = nperm, tol = tol)
 helped
 #> cmrss: completely randomized experiment, 200 units, 100 treated
-#> Polynomial scores with parameters 2, 11, 66; 1000 simulated assignments
-#> With 97.5 percent confidence, at least 18 of 200 units have effects on y above 0.
+#> Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100
+#> 1000 simulated assignments
+#> With 97.5 percent confidence, at least 17 of 200 units have effects on y above 0.
 harmed
 #> cmrss: completely randomized experiment, 200 units, 100 treated
-#> Polynomial scores with parameters 2, 11, 66; 1000 simulated assignments
+#> Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100
+#> 1000 simulated assignments
 #> With 97.5 percent confidence, at least 7 of 200 units have effects on -y above 0.
 n_harmed <- sum(harmed$bounds$lower > 0)
 n_helped <- sum(helped$bounds$lower > 0)
@@ -127,14 +129,14 @@ bounding the treated units and the control units separately, each at
 half of `alpha`. The other choices, `set = "treat"` and
 `set = "control"`, bound one group at the full `alpha`. Analyzing `-y`,
 we find 7 units with positive effects on $`-y`$, so at least 7 units
-were harmed. Analyzing `y`, we find at least 18 helped units. A helped
-unit was not harmed, so at most $`200 - 18 = 182`$ units could have been
-harmed. These 182 units are every unit not shown to be helped. They
+were harmed. Analyzing `y`, we find at least 17 helped units. A helped
+unit was not harmed, so at most $`200 - 17 = 183`$ units could have been
+harmed. These 183 units are every unit not shown to be helped. They
 include the harmed units, the unaffected units, and helped units that
 the data could not detect.
 
 With 95 percent confidence, then, the number of harmed units is between
-7 and 182. The true number, 40, lies in that range. The range spans most
+7 and 183. The true number, 40, lies in that range. The range spans most
 of the 200 units, because we never see a unit’s treated and control
 outcomes together. The lower end still answers the council member. At
 least 7 units were made worse off, although the average effect was
@@ -151,7 +153,7 @@ b <- harmed$bounds
 first <- b[b$lower > 0, ][1, ]
 first
 #>       k proportion lower
-#> 194 194       0.97  0.05
+#> 194 194       0.97   0.1
 ```
 
 There k = 194, so the count is $`200 - 194 + 1 = 7`$ harmed units.
@@ -164,12 +166,13 @@ effect, not only whether it is above or below 0.
 
 Both analyses used the default rank statistics of
 [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md):
-polynomial rank scores with zeta = 2, 11, 66, combined into one test.
-The section “Choosing s” of the [`cmrss()`
+polynomial rank scores with zeta = 1.01, 1.58, 2.8, 5.39, 10.88, 22.55,
+47.34, 100, combined into one test. The section “Choosing s” of the
+[`cmrss()`
 documentation](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.html#choosing-s)
 explains how
 [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
-chooses these values from the numbers of treated and control units.
+chooses these values from the number of units.
 
 For the k-th smallest effect, $`\tau_{(k)}`$, the analysis of `y` gives
 a lower bound, `helped$bounds$lower[k]`. The analysis of `-y` gives an
@@ -203,8 +206,13 @@ plot_bounds <- function(lower, upper, truth = NULL, zeta = NULL, mark_k = NULL,
   plot(NA, xlim = c(1, n), ylim = range(finite), xaxt = "n",
        xlab = paste(unit, "sorted from smallest to largest effect (k)"),
        ylab = ylab)
-  if (!is.null(zeta)) title(main = paste("Polynomial rank scores, zeta =",
-                                         paste(zeta, collapse = ", ")),
+  # With blocks, cmrss() keeps one set of values of zeta for each block.
+  if (is.list(zeta)) {
+    zeta_text <- paste(length(zeta[[1]]), "values of zeta in each site")
+  } else {
+    zeta_text <- paste("zeta =", paste(zeta, collapse = ", "))
+  }
+  if (!is.null(zeta)) title(main = paste("Polynomial rank scores,", zeta_text),
                             font.main = 1, cex.main = 0.9, line = 1.6)
   axis(1, at = unique(c(1, pretty(k)[pretty(k) > 1 & pretty(k) < n], n)))
   abline(h = 0, lty = 2, col = "grey50")
@@ -258,14 +266,14 @@ line.](harm_files/figure-html/sim-plot-1.png)
 
 Four readings of the plot, each with the arithmetic behind it:
 
-- The open circle is at k = 183, where the lower bound first rises
-  above 0. The effects at positions 183 through 200 are all above 0, so
-  at least $`200 - 183 + 1 = 18`$ units were helped.
+- The open circle is at k = 184, where the lower bound first rises
+  above 0. The effects at positions 184 through 200 are all above 0, so
+  at least $`200 - 184 + 1 = 17`$ units were helped.
 - The filled circle is at k = 7, the last position where the upper bound
   is below 0. The effects at positions 1 through 7 are all below 0, so
   at least 7 units were harmed.
 - Between the circles, each interval from the solid line to the dashed
-  line contains 0. For those 175 positions we cannot tell from these
+  line contains 0. For those 176 positions we cannot tell from these
   data whether the effect is positive, negative, or zero.
 - The grey line is the true sorted effects. It is at $`-3`$ for k = 1 to
   40, at 0 for k = 41 to 100, and at 2 for k = 101 to 200. At every k it
@@ -311,11 +319,13 @@ t_harmed <- cmrss(-gain ~ TxAny | Site, data = electric_teachers,
 #> and confidence bounds (see https://github.com/davidk91919/CMRSS/issues/5).
 t_helped
 #> cmrss: block-randomized experiment, 233 units, 164 treated
-#> Polynomial scores with parameters 2, 11, 59; 1000 simulated assignments
-#> With 97.5 percent confidence, at least 63 of 233 units have effects on gain above 0.
+#> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
+#> 1000 simulated assignments
+#> With 97.5 percent confidence, at least 65 of 233 units have effects on gain above 0.
 t_harmed
 #> cmrss: block-randomized experiment, 233 units, 164 treated
-#> Polynomial scores with parameters 2, 11, 59; 1000 simulated assignments
+#> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
+#> 1000 simulated assignments
 #> With 97.5 percent confidence, at least 0 of 233 units have effects on -gain above 0.
 t_n_helped <- sum(t_helped$bounds$lower > 0)
 t_n_harmed <- sum(t_harmed$bounds$lower > 0)
@@ -328,15 +338,17 @@ ranks tied outcomes by their order in the data frame. With this many
 ties, a different order of the rows could give somewhat different
 bounds.
 
-With 95 percent confidence, at least 63 teachers gained from the
+With 95 percent confidence, at least 65 teachers gained from the
 program. Analyzing `-gain`, we cannot show that any teacher was harmed.
 A failure to show harm is not evidence that no teacher was harmed. From
-the analysis of `gain`, as many as 233 - 63 = 170 teachers could have
+the analysis of `gain`, as many as 233 - 65 = 168 teachers could have
 been harmed.
 
 The same plot for the teachers, analyzed within sites, shows which
 sorted effects we can place above or below 0. These analyses also used
-the default polynomial rank scores, here with zeta = 2, 11, 59.
+the default polynomial rank scores. Each site has its own set of values
+of zeta, from 1.01 to the number of teachers in the site, with 7 values
+in every site.
 
 ``` r
 
@@ -352,8 +364,8 @@ t_marks <- plot_bounds(t_lower, t_upper, unit = "teachers", zeta = t_helped$s,
 of the professional development program on
 gain.](harm_files/figure-html/teachers-plot-1.png)
 
-The open circle is at k = 171. The lower bound first rises above 0
-there, so at least 233 - 171 + 1 = 63 teachers (27 percent) gained from
+The open circle is at k = 169. The lower bound first rises above 0
+there, so at least 233 - 169 + 1 = 65 teachers (28 percent) gained from
 the program. The bound also says how much they gained. The triangle is
 at k = 200. There the lower bound is 10 points, so the 200th smallest
 effect is at least 10 points. The effects at positions 200 through 233
@@ -427,7 +439,7 @@ t_no_harm$test
 The p-value is 1. We do not reject the hypothesis that no teacher was
 harmed. That agrees with the plot, where no upper bound fell below 0. As
 before, a large p-value is not evidence that no teacher was harmed: from
-the analysis of gain, as many as 170 teachers could have been.
+the analysis of gain, as many as 168 teachers could have been.
 
 ### The same test with the package’s p-value functions
 
@@ -470,14 +482,17 @@ For a block-randomized experiment the function is
 It counts k over the treated units only, so the largest treated effect
 is `k = sum(Z)`, and it needs one list of score specifications per block
 for each statistic.
+[`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+kept one set of values of zeta for each site. Statistic h uses the h-th
+value of each site’s set.
 
 ``` r
 
 d <- electric_teachers
-n_sites <- length(unique(d$Site))
-ml_sites <- lapply(t_no_harm$s, function(s) {
-  lapply(seq_len(n_sites), function(b) {
-    list(name = "Polynomial", r = s, std = TRUE, scale = FALSE)
+sets <- t_no_harm$s    # one set of values of zeta for each site
+ml_sites <- lapply(seq_along(sets[[1]]), function(h) {
+  lapply(sets, function(zeta) {
+    list(name = "Polynomial", r = zeta[h], std = TRUE, scale = FALSE)
   })
 })
 pval_comb_block(d$TxAny, -d$gain, k = sum(d$TxAny), c = 0,
@@ -489,7 +504,7 @@ pval_comb_block(d$TxAny, -d$gain, k = sum(d$TxAny), c = 0,
 #> change p-values and confidence bounds (see
 #> https://github.com/davidk91919/CMRSS/issues/5).
 #>   p.value test.stat 
-#>  1.000000 -4.168928
+#>  1.000000 -5.789524
 ```
 
 The result gives the p-value and the observed test statistic. The
@@ -524,9 +539,12 @@ score is proportional to the rank, so every rank counts. With a large s
 nearly all the score sits on the few largest outcomes. With a small s
 the combined test has more power against effects shared by most units.
 With a large s it has more power against large effects in a few units.
-The default combines three values of s, from 2 up to a maximum set by
-the numbers of treated and control units. In the simulation above they
-were 2, 11, 66. The section “Choosing s” in
+The default combines values of s from 1.01 up to n / 2, or up to a
+site’s size within sites. It uses as few values as keep the statistic at
+every s in between at a correlation of at least 0.98 with the statistic
+at one of them, when no unit has an effect. In the simulation above they
+were 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100. The section
+“Choosing s” in
 [`?cmrss`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
 gives the rule, the simulations behind it, and the alternative
 Stephenson scores (`scores = "stephenson"`).

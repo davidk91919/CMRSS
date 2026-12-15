@@ -22,5 +22,7 @@ whole_rank_score(n, method.list)
 ## Value
 
 Whole-number scores for ranks 1 to n in RIQITE's form, or `NULL` when
-the score has no whole-number form. The scores order every sum over a
-fixed number of treated units as `rank_score(n, method.list)` does.
+the score has no whole-number form here. The scores order every sum over
+a fixed number of treated units as `rank_score(n, method.list)` does.
+Polynomial scores return `NULL`, because they take the route of
+R/exact_order.R.

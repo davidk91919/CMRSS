@@ -1,5 +1,89 @@
 # Changelog
 
+## CMRSS 0.2.26
+
+### Faster
+
+- [`com_conf_quant_larger_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/com_conf_quant_larger_cre.md),
+  and
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  for a completely randomized experiment, compute the confidence limits
+  faster and return the same limits. With 500 units and 10,000
+  assignments per call, the combined test and all 500 limits took 2.0
+  seconds where 0.2.25 took 9.8 with four Stephenson scores, and 8.6
+  seconds where 0.2.25 took 16.4 with the default polynomial scores.
+  CMRSS now computes the test once at each end of the range it searches,
+  sorts the treated outcomes once, and ranks the units once for all the
+  scores.
+- For Stephenson scores two steps are now in C++. CMRSS has compiled
+  code for the first time, so installing it from GitHub needs a C++
+  compiler: Xcode’s command line tools on a Mac, or Rtools on Windows.
+
+### Changed
+
+- When the user gives no `s`,
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  with polynomial scores now combines values of zeta from 1.01 to n / 2,
+  with the ratio of successive values of 2 zeta - 1 at most 2.24. In a
+  block-randomized experiment each block has its own set, from 1.01 to
+  the number of units in the block. With matched pairs
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  uses zeta = 2 alone. Through 0.2.25 the default was three values, the
+  same in every block. Results from the default call therefore change.
+  See “Choosing s” in
+  [`?cmrss`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md).
+- [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  has a new argument, `tied_share`, for outcomes in which many units
+  share the lowest value. It sets the lowest zeta of the default set.
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  warns when the observed share would raise that lowest zeta.
+
+## CMRSS 0.2.25
+
+### Fixed
+
+- In completely randomized experiments CMRSS now compares test
+  statistics with polynomial scores without rounding error at any degree
+  with at most three decimals. Through 0.2.24, at a degree that was not
+  a whole number, CMRSS added the scores in R’s rounded arithmetic and
+  counted two statistics within 1e-9 of each other as tied. With 60
+  units, outcomes 1 to 60, the units of ranks 11 and 60 treated, degree
+  15.501, and every assignment listed,
+  [`pval_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/pval_cre.md)
+  returned 65/1770 where the p-value without rounding error is 55/1770.
+- When few units are treated at a large degree, two test statistics can
+  differ by less than 1e-286 of their size. CMRSS now sorts the drawn
+  statistics by an approximate value with a proven error bound. Where
+  the bound cannot decide a comparison, CMRSS compares the two
+  assignments on the units treated in one and not the other, with
+  whole-number arithmetic from the gmp package. Sums equal without
+  rounding are recognized by Besicovitch (1940, J. London Math. Soc. 15:
+  3-6, Corollary 1).
+- At a whole-number degree, 0.2.24 stored each rank’s score in full,
+  about 20 GB at n = 100,000 and degree 50,000. That case now goes
+  through the same method.
+- Scores supplied through `score` are read as the decimals R prints with
+  15 significant digits, so 0.8 is 8/10. CMRSS adds them without
+  rounding error.
+- The change reaches
+  [`pval_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/pval_cre.md),
+  [`comb_p_val_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/comb_p_val_cre.md),
+  [`comb_null_dist_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/comb_null_dist_cre.md),
+  and the confidence limits of
+  [`com_conf_quant_larger_cre()`](https://bowers-illinois-edu.github.io/CMRSS/reference/com_conf_quant_larger_cre.md).
+
+### Changed
+
+- A polynomial degree with more than three decimals now stops with an
+  error.
+- gmp moved from Suggests to Imports.
+
+### Not changed
+
+- Null statistics supplied through `stat.null` or `stat.null.mult` still
+  count values within 1e-9 of each other as tied.
+- Stratified experiments.
+
 ## CMRSS 0.2.24
 
 ### Fixed
