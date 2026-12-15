@@ -1,5 +1,20 @@
 # Changelog
 
+## CMRSS 0.2.27
+
+### Faster
+
+- [`com_block_conf_quant_larger()`](https://bowers-illinois-edu.github.io/CMRSS/reference/com_block_conf_quant_larger.md),
+  and
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  for a block-randomized experiment, return the same confidence limits
+  and solve fewer optimization problems. For each limit CMRSS solves one
+  problem at the lowest value of c that it searches and one at the
+  highest. Through 0.2.26 it solved both again when the search began.
+  With `electric_teachers` and 10,000 draws the limits took about 10
+  percent less time. With 1,000,000 draws we measured no saving, because
+  drawing the assignments takes most of the time.
+
 ## CMRSS 0.2.26
 
 ### Faster

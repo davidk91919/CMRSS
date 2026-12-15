@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.26</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.27</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,14 @@
       <small>Source: <a href="https://github.com/davidk91919/CMRSS/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.27" id="cmrss-0227">CMRSS 0.2.27<a class="anchor" aria-label="anchor" href="#cmrss-0227"></a></h2>
+<div class="section level3">
+<h3 id="faster-0-2-27">Faster<a class="anchor" aria-label="anchor" href="#faster-0-2-27"></a></h3>
+<ul><li>
+<code><a href="../reference/com_block_conf_quant_larger.html">com_block_conf_quant_larger()</a></code>, and <code><a href="../reference/cmrss.html">cmrss()</a></code> for a block-randomized experiment, return the same confidence limits and solve fewer optimization problems. For each limit CMRSS solves one problem at the lowest value of c that it searches and one at the highest. Through 0.2.26 it solved both again when the search began. With <code>electric_teachers</code> and 10,000 draws the limits took about 10 percent less time. With 1,000,000 draws we measured no saving, because drawing the assignments takes most of the time.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.26" id="cmrss-0226">CMRSS 0.2.26<a class="anchor" aria-label="anchor" href="#cmrss-0226"></a></h2>
 <div class="section level3">
