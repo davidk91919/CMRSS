@@ -321,7 +321,7 @@ t_helped
 #> cmrss: block-randomized experiment, 233 units, 164 treated
 #> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
 #> 1000 simulated assignments
-#> With 97.5 percent confidence, at least 65 of 233 units have effects on gain above 0.
+#> With 97.5 percent confidence, at least 62 of 233 units have effects on gain above 0.
 t_harmed
 #> cmrss: block-randomized experiment, 233 units, 164 treated
 #> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
@@ -338,10 +338,10 @@ ranks tied outcomes by their order in the data frame. With this many
 ties, a different order of the rows could give somewhat different
 bounds.
 
-With 95 percent confidence, at least 65 teachers gained from the
+With 95 percent confidence, at least 62 teachers gained from the
 program. Analyzing `-gain`, we cannot show that any teacher was harmed.
 A failure to show harm is not evidence that no teacher was harmed. From
-the analysis of `gain`, as many as 233 - 65 = 168 teachers could have
+the analysis of `gain`, as many as 233 - 62 = 171 teachers could have
 been harmed.
 
 The same plot for the teachers, analyzed within sites, shows which
@@ -364,8 +364,8 @@ t_marks <- plot_bounds(t_lower, t_upper, unit = "teachers", zeta = t_helped$s,
 of the professional development program on
 gain.](harm_files/figure-html/teachers-plot-1.png)
 
-The open circle is at k = 169. The lower bound first rises above 0
-there, so at least 233 - 169 + 1 = 65 teachers (28 percent) gained from
+The open circle is at k = 172. The lower bound first rises above 0
+there, so at least 233 - 172 + 1 = 62 teachers (27 percent) gained from
 the program. The bound also says how much they gained. The triangle is
 at k = 200. There the lower bound is 10 points, so the 200th smallest
 effect is at least 10 points. The effects at positions 200 through 233
@@ -439,7 +439,7 @@ t_no_harm$test
 The p-value is 1. We do not reject the hypothesis that no teacher was
 harmed. That agrees with the plot, where no upper bound fell below 0. As
 before, a large p-value is not evidence that no teacher was harmed: from
-the analysis of gain, as many as 168 teachers could have been.
+the analysis of gain, as many as 171 teachers could have been.
 
 ### The same test with the package’s p-value functions
 

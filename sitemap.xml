@@ -15,6 +15,7 @@
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/add_thread_param.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/assign_CRE.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/assign_block.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/binary_search_first.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/check_outcome_ties.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/ci_lower_quantile_exp.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/ci_lower_quantile_gen.html</loc></url>
@@ -72,15 +73,18 @@
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/exact_tie_on_paper.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/get_default_solver.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/index.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/interval_probes.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/is_exact_null.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/is_whole_null.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/max_comb_matrix_block_stratum.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/memoize_on_threshold.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/method_berger_boos.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/method_caughey.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/method_chen_li.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/min_detectable_treated.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/min_p_multiple_rank_sum.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/min_stat.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/min_stat_breakpoints.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/min_stat_path.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/mu_sd_block.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/mu_sigma_list.html</loc></url>
@@ -101,6 +105,7 @@
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/rank_score_riqite.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/score_all_blocks.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/score_stratum.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/search_limit.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/share_at_least.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/share_at_most.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/single_weight_max_rank_sum_stat_stratum.html</loc></url>

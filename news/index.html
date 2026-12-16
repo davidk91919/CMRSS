@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.27</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,17 @@
       <small>Source: <a href="https://github.com/davidk91919/CMRSS/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.0" id="cmrss-030">CMRSS 0.3.0<a class="anchor" aria-label="anchor" href="#cmrss-030"></a></h2>
+<div class="section level3">
+<h3 id="confidence-limits-are-now-exact-0-3-0">Confidence limits are now exact<a class="anchor" aria-label="anchor" href="#confidence-limits-are-now-exact-0-3-0"></a></h3>
+<ul><li><p><code><a href="../reference/com_block_conf_quant_larger.html">com_block_conf_quant_larger()</a></code> and <code><a href="../reference/com_block_conf_quant_larger_trt.html">com_block_conf_quant_larger_trt()</a></code> locate each limit by binary search over the thresholds at which the combined statistic can change, rather than by <code><a href="https://rdrr.io/r/stats/uniroot.html" class="external-link">uniroot()</a></code> followed by a walk in steps of <code>tol</code>. The statistic is a step function of the threshold <code>c</code> whose jumps occur only at the within-block differences <code>Y_i - Y_j</code> between a treated unit <code>i</code> and a control unit <code>j</code>, so the limit is one of those differences and can be found exactly.</p></li>
+<li><p><strong>This moves published numbers.</strong> Limits shift by less than <code>tol</code> and always downward, because the old search could stop above the true infimum and so exclude thresholds the test does not reject. On the test design the four finite limits moved by -0.016, -0.038, -0.039, and -0.044 at <code>tol = 0.05</code>. Intervals are therefore slightly wider, and <code>tol</code> no longer affects the answer.</p></li>
+<li><p>New internal helpers in <code>R/breakpoints.R</code>: <code><a href="../reference/min_stat_breakpoints.html">min_stat_breakpoints()</a></code>, <code><a href="../reference/interval_probes.html">interval_probes()</a></code>, <code><a href="../reference/binary_search_first.html">binary_search_first()</a></code>, <code><a href="../reference/search_limit.html">search_limit()</a></code>, and <code><a href="../reference/memoize_on_threshold.html">memoize_on_threshold()</a></code>.</p></li>
+<li><p>The search evaluates the statistic strictly between breakpoints, never at one. At a breakpoint <code>Y_i - c</code> equals <code>Y_j</code> and <code>ties.method = "first"</code> resolves the tie by input order, so the value there follows unit ordering rather than the data. Keeping evaluations inside the intervals removes that dependence and leaves the search unaffected by PLAN item 2A.</p></li>
+<li><p>Coefficient matrices are cached on the threshold, since they do not depend on the quantile index while the optimization that consumes them does.</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.27" id="cmrss-0227">CMRSS 0.2.27<a class="anchor" aria-label="anchor" href="#cmrss-0227"></a></h2>
 <div class="section level3">

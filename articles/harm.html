@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.27</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -401,7 +401,7 @@ each.</p>
 <span><span class="co">#&gt; cmrss: block-randomized experiment, 233 units, 164 treated</span></span>
 <span><span class="co">#&gt; Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span></span>
 <span><span class="co">#&gt; 1000 simulated assignments</span></span>
-<span><span class="co">#&gt; With 97.5 percent confidence, at least 65 of 233 units have effects on gain above 0.</span></span>
+<span><span class="co">#&gt; With 97.5 percent confidence, at least 62 of 233 units have effects on gain above 0.</span></span>
 <span><span class="va">t_harmed</span></span>
 <span><span class="co">#&gt; cmrss: block-randomized experiment, 233 units, 164 treated</span></span>
 <span><span class="co">#&gt; Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span></span>
@@ -413,11 +413,11 @@ each.</p>
 <code>gain</code>. <code><a href="../reference/cmrss.html">cmrss()</a></code> ranks tied outcomes by their
 order in the data frame. With this many ties, a different order of the
 rows could give somewhat different bounds.</p>
-<p>With 95 percent confidence, at least 65 teachers gained from the
+<p>With 95 percent confidence, at least 62 teachers gained from the
 program. Analyzing <code>-gain</code>, we cannot show that any teacher
 was harmed. A failure to show harm is not evidence that no teacher was
-harmed. From the analysis of <code>gain</code>, as many as 233 - 65 =
-168 teachers could have been harmed.</p>
+harmed. From the analysis of <code>gain</code>, as many as 233 - 62 =
+171 teachers could have been harmed.</p>
 <p>The same plot for the teachers, analyzed within sites, shows which
 sorted effects we can place above or below 0. These analyses also used
 the default polynomial rank scores. Each site has its own set of values
@@ -431,8 +431,8 @@ in every site.</p>
 <span>                       mark_k <span class="op">=</span> <span class="va">k_example</span>,</span>
 <span>                       ylab <span class="op">=</span> <span class="st">"95% bounds on the k-th smallest effect on gain"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="harm_files/figure-html/teachers-plot-1.png" class="r-plt" alt="Lower and upper 95 percent bounds for each of the 233 sorted effects of the professional development program on gain." width="672"></p>
-<p>The open circle is at k = 169. The lower bound first rises above 0
-there, so at least 233 - 169 + 1 = 65 teachers (28 percent) gained from
+<p>The open circle is at k = 172. The lower bound first rises above 0
+there, so at least 233 - 172 + 1 = 62 teachers (27 percent) gained from
 the program. The bound also says how much they gained. The triangle is
 at k = 200. There the lower bound is 10 points, so the 200th smallest
 effect is at least 10 points. The effects at positions 200 through 233
@@ -502,7 +502,7 @@ counts above, where we found at least 7 harmed units.</p>
 <p>The p-value is 1. We do not reject the hypothesis that no teacher was
 harmed. That agrees with the plot, where no upper bound fell below 0. As
 before, a large p-value is not evidence that no teacher was harmed: from
-the analysis of gain, as many as 168 teachers could have been.</p>
+the analysis of gain, as many as 171 teachers could have been.</p>
 <div class="section level3">
 <h3 id="the-same-test-with-the-packages-p-value-functions">The same test with the package’s p-value functions<a class="anchor" aria-label="anchor" href="#the-same-test-with-the-packages-p-value-functions"></a>
 </h3>
