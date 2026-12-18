@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,19 @@
       <small>Source: <a href="https://github.com/davidk91919/CMRSS/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.1" id="cmrss-031">CMRSS 0.3.1<a class="anchor" aria-label="anchor" href="#cmrss-031"></a></h2>
+<div class="section level3">
+<h3 id="new-argument-tied_share_highest-of-cmrss-0-3-1">New argument <code>tied_share_highest</code> of <code>cmrss()</code>
+<a class="anchor" aria-label="anchor" href="#new-argument-tied_share_highest-of-cmrss-0-3-1"></a></h3>
+<ul><li><p><code><a href="../reference/cmrss.html">cmrss()</a></code> has a new argument, <code>tied_share_highest</code>: the share of the units at the highest outcome. It sets the lowest default value of zeta for effects among control units, as <code>tied_share</code>, the share at the lowest outcome, does for effects among treated units. For control units <code><a href="../reference/cmrss.html">cmrss()</a></code> ranks the outcomes multiplied by -1, so the units tied at the lowest value of what it ranks are the units at the highest outcome.</p></li>
+<li><p><strong>This changes results for a user who gave <code>tied_share</code>.</strong> In 0.3.0 <code>tied_share</code> set the values of zeta for both groups. It now sets them for treated units only. For control units the values of zeta now start at 1.01 unless the user gives <code>tied_share_highest</code>. This changes the limits and the p-value with <code>set = "control"</code>. With <code>set = "all"</code> it changes the control units’ limits and the p-value. Results with neither share given are the same as in 0.3.0.</p></li>
+<li><p>With <code>set = "control"</code>, <code><a href="../reference/cmrss.html">cmrss()</a></code> warns about units tied at the highest outcome and no longer about units tied at the lowest. With <code>set = "all"</code> it gives one warning, about either end or both.</p></li>
+<li><p><code><a href="../reference/cmrss.html">cmrss()</a></code> does not use <code>tied_share</code> with <code>set = "control"</code>, and it does not use <code>tied_share_highest</code> with <code>set = "treat"</code>. A user who gives one of them in such a call gets a warning of class <code>"cmrss_unused_share_warning"</code>.</p></li>
+<li><p>The result of <code><a href="../reference/cmrss.html">cmrss()</a></code> has <code>s</code>, the values of zeta used for treated units, and the new <code>s_control</code>, the values used for control units, and <code>tied_share_highest</code>. <code>s</code> is <code>NULL</code> with <code>set = "control"</code>, where 0.3.0 returned the control units’ values in it. <code>s_control</code> is <code>NULL</code> with <code>set = "treat"</code>.</p></li>
+<li><p><code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> reports the two sets under the names of their groups when they differ.</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="cmrss-030">CMRSS 0.3.0<a class="anchor" aria-label="anchor" href="#cmrss-030"></a></h2>
 <div class="section level3">

@@ -1,5 +1,49 @@
 # Changelog
 
+## CMRSS 0.3.1
+
+### New argument `tied_share_highest` of `cmrss()`
+
+- [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  has a new argument, `tied_share_highest`: the share of the units at
+  the highest outcome. It sets the lowest default value of zeta for
+  effects among control units, as `tied_share`, the share at the lowest
+  outcome, does for effects among treated units. For control units
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  ranks the outcomes multiplied by -1, so the units tied at the lowest
+  value of what it ranks are the units at the highest outcome.
+
+- **This changes results for a user who gave `tied_share`.** In 0.3.0
+  `tied_share` set the values of zeta for both groups. It now sets them
+  for treated units only. For control units the values of zeta now start
+  at 1.01 unless the user gives `tied_share_highest`. This changes the
+  limits and the p-value with `set = "control"`. With `set = "all"` it
+  changes the control units’ limits and the p-value. Results with
+  neither share given are the same as in 0.3.0.
+
+- With `set = "control"`,
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  warns about units tied at the highest outcome and no longer about
+  units tied at the lowest. With `set = "all"` it gives one warning,
+  about either end or both.
+
+- [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  does not use `tied_share` with `set = "control"`, and it does not use
+  `tied_share_highest` with `set = "treat"`. A user who gives one of
+  them in such a call gets a warning of class
+  `"cmrss_unused_share_warning"`.
+
+- The result of
+  [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
+  has `s`, the values of zeta used for treated units, and the new
+  `s_control`, the values used for control units, and
+  `tied_share_highest`. `s` is `NULL` with `set = "control"`, where
+  0.3.0 returned the control units’ values in it. `s_control` is `NULL`
+  with `set = "treat"`.
+
+- [`print()`](https://rdrr.io/r/base/print.html) reports the two sets
+  under the names of their groups when they differ.
+
 ## CMRSS 0.3.0
 
 ### Confidence limits are now exact

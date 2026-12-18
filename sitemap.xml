@@ -21,7 +21,10 @@
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/ci_lower_quantile_gen.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/ci_lower_quantile_generalize.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss_methods.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss_score_parameters.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss_zeta_lines.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss_zeta_lines_groups.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/com_block_conf_quant_larger.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/com_block_conf_quant_larger_trt.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/com_conf_quant_larger_cre.html</loc></url>
@@ -118,10 +121,12 @@
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/summary_block.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/threshold_correct_hypergeom.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/tie_tolerance.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/tied_share_advice.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/tied_share_at_lowest.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/tied_share_for_blocks.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/treated_ranks_under_hypothesis.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/warn_tied_share.html</loc></url>
+<url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/warn_unused_share.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/weight_scheme.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/whole_min_stat.html</loc></url>
 <url><loc>https://bowers-illinois-edu.github.io/CMRSS/reference/whole_null.html</loc></url>

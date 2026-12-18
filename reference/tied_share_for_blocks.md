@@ -5,7 +5,7 @@ The share b that cmrss() uses for each block
 ## Usage
 
 ``` r
-tied_share_for_blocks(tied_share, nb, labels)
+tied_share_for_blocks(tied_share, nb, labels, name = "tied_share")
 ```
 
 ## Arguments
@@ -23,6 +23,11 @@ tied_share_for_blocks(tied_share, nb, labels)
 - labels:
 
   The block labels, in the order of nb, or NULL without blocks.
+
+- name:
+
+  The name of the argument, for the messages: "tied_share" or
+  "tied_share_highest".
 
 ## Value
 

@@ -9,7 +9,7 @@ except:" and then those lines.
 ## Usage
 
 ``` r
-cmrss_zeta_lines(x)
+cmrss_zeta_lines(x, s = x$s, share = x$tied_share, argument = "tied_share")
 ```
 
 ## Arguments
@@ -19,6 +19,20 @@ cmrss_zeta_lines(x)
   An object returned by
   [`cmrss()`](https://bowers-illinois-edu.github.io/CMRSS/reference/cmrss.md)
   with polynomial scores.
+
+- s:
+
+  The values of zeta to report: those for treated units, `x$s`, or those
+  for control units, `x$s_control`.
+
+- share:
+
+  The share that the user gave for those values, one for each block:
+  `x$tied_share` or `x$tied_share_highest`.
+
+- argument:
+
+  The name of the argument that holds `share`.
 
 ## Value
 

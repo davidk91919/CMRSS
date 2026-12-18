@@ -21,7 +21,7 @@ pval_comb_block() for a block-randomized one."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,6 +73,7 @@ randomized experiment or <code><a href="com_block_conf_quant_larger.html">com_bl
 <span>  scores <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"polynomial"</span>, <span class="st">"stephenson"</span><span class="op">)</span>,</span>
 <span>  s <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  tied_share <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tied_share_highest <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  nperm <span class="op">=</span> <span class="fl">10</span><span class="op">^</span><span class="fl">4</span>,</span>
 <span>  tol <span class="op">=</span> <span class="fl">0.01</span>,</span>
@@ -141,7 +142,8 @@ lowered to that size. Polynomial scores are never 0 and need no change.</p></dd>
 
 <dt id="arg-tied-share">tied_share<a class="anchor" aria-label="anchor" href="#arg-tied-share"></a></dt>
 <dd><p>With the default polynomial scores, the share b of the
-units at the lowest outcome that sets the lowest value of zeta: one
+units at the lowest outcome that sets the lowest value of zeta for
+effects among treated units: one
 number from 0 to 1, or, in a block-randomized experiment, one number
 for each block, with the block labels as names, or without names in
 the order of the levels of the block when it is a factor and of its
@@ -151,7 +153,22 @@ warning of class <code>"cmrss_tied_share_warning"</code>, when the observed shar
 would raise the lowest value of zeta, and the warning gives the value
 to copy. See the section "Choosing s" for when the test keeps its
 level with a b taken from the observed outcomes. <code>tied_share</code> is not
-used when <code>s</code> is given or with <code>scores = "stephenson"</code>.</p></dd>
+used when <code>s</code> is given, with <code>scores = "stephenson"</code>, or with
+<code>set = "control"</code>.</p></dd>
+
+
+<dt id="arg-tied-share-highest">tied_share_highest<a class="anchor" aria-label="anchor" href="#arg-tied-share-highest"></a></dt>
+<dd><p>The share of the units at the highest outcome,
+given in the same form as <code>tied_share</code>. It sets the lowest value of
+zeta for effects among control units, as <code>tied_share</code> does for effects
+among treated units, because for control units <code>cmrss()</code> ranks the
+outcomes multiplied by -1. <code>cmrss()</code> warns in the same way when the
+observed share at the highest outcome would raise that lowest value.
+<code>tied_share_highest</code> is not used when <code>s</code> is given, with
+<code>scores = "stephenson"</code>, or with <code>set = "treat"</code>. <code>cmrss()</code> warns, with
+a warning of class <code>"cmrss_unused_share_warning"</code>, when the user gives
+<code>tied_share</code> with <code>set = "control"</code> or <code>tied_share_highest</code> with
+<code>set = "treat"</code>.</p></dd>
 
 
 <dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
@@ -178,11 +195,14 @@ the randomization distribution.</p></dd>
     <p>An object of class <code>"cmrss"</code>: a list with <code>bounds</code>, a data frame
 with one row per sorted effect in <code>set</code> (columns <code>k</code>, <code>proportion</code>,
 <code>lower</code>), <code>test</code> (when <code>quantile</code> is given: <code>k</code>, <code>c</code>, <code>p.value</code>), and
-the settings used. Among them <code>s</code> holds the values of zeta or s, a list
-with one set for each block when the default polynomial scores are
-used in a block-randomized experiment, and <code>tied_share</code> holds the share
-that <code>cmrss()</code> used for each block: the argument <code>tied_share</code>, or 0 in
-every block when the argument is <code>NULL</code>.</p>
+the settings used. Among them <code>s</code> holds the values of zeta or s used
+for effects among treated units, a list with one set for each block
+when the default polynomial scores are used in a block-randomized
+experiment. <code>s_control</code> holds the values used for effects among control
+units. <code>s</code> is <code>NULL</code> with <code>set = "control"</code> and <code>s_control</code> is <code>NULL</code>
+with <code>set = "treat"</code>, because <code>cmrss()</code> then computes nothing for that
+group. <code>tied_share</code> and <code>tied_share_highest</code> hold the shares for each
+block: the arguments, or 0 in every block when an argument is <code>NULL</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="choosing-s">Choosing s<a class="anchor" aria-label="anchor" href="#choosing-s"></a></h2>
@@ -262,10 +282,21 @@ each pair has rank 1 or 2 within its pair, so every value of zeta gives
 the sign test, and <code>cmrss()</code> uses zeta = 2 alone. Pairs mixed with larger
 blocks keep the full set. <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> reports the number of values and
 names each block whose set does not run from 1.01 to its size.</p>
-<p><code>cmrss()</code> uses the same values of zeta for the treated and the control
-units: with <code>set = "control"</code>, and in the control half of <code>set = "all"</code>,
-<code>tied_share</code> and the warning still refer to the lowest value of the
-outcome as given in the formula.</p>
+<p><code>tied_share</code> sets the values of zeta for effects among treated units
+only. For effects among control units <code>cmrss()</code> calls the control units
+treated and ranks the outcomes multiplied by -1, so the units that are
+tied at the lowest value of what it ranks are the units at the highest
+outcome. The share b for control units is therefore the share of the
+units at the highest outcome, and the user gives it in
+<code>tied_share_highest</code>. Everything above about <code>tied_share</code> holds for
+<code>tied_share_highest</code> with "highest" in place of "lowest": the formula
+for the lowest value of zeta, the warning, and the condition under which
+we have proved the level. With <code>set = "all"</code>, <code>cmrss()</code> uses the set from
+<code>tied_share</code> for the treated units' limits and the set from
+<code>tied_share_highest</code> for the control units' limits. In a simulation with
+1,000 units, 80 percent of them at the lowest outcome, the test that no
+control unit had a positive effect had power 0.576 with the set that
+starts at 1.01 and 0.100 with the set that starts at 2.74.</p>
 <p>With <code>scores = "stephenson"</code> the default uses three values: 2, s_max,
 and their geometric middle, sqrt(2 x s_max) rounded to an integer. s_max
 depends on the number of treated units, m, and the number of units, n,
