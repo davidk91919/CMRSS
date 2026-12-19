@@ -128,11 +128,13 @@ cmrss(
 - nperm:
 
   Number of simulated random assignments used to approximate the
-  randomization distribution. For blocked experiments CMRSS uses
-  fastRI's `"cpp_pairs"` sampler with R's default
-  `sample.kind = "Rejection"`. See
-  [`assign_block()`](https://bowers-illinois-edu.github.io/CMRSS/reference/assign_block.md)
-  for details.
+  randomization distribution. CMRSS uses fastRI's `"cpp_rule"` sampler
+  for complete randomization and `"cpp_pairs"` for blocked experiments.
+  Both require R's default `sample.kind = "Rejection"` for random draws.
+  See
+  [`assign_CRE()`](https://bowers-illinois-edu.github.io/CMRSS/reference/assign_CRE.md)
+  and
+  [`assign_block()`](https://bowers-illinois-edu.github.io/CMRSS/reference/assign_block.md).
 
 - tol:
 
@@ -394,6 +396,6 @@ if (requireNamespace("highs", quietly = TRUE)) {
 #> cmrss: block-randomized experiment, 233 units, 164 treated
 #> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
 #> 500 simulated assignments
-#> With 95 percent confidence, at least 42 of 164 treated units have effects on gain above 0.
+#> With 95 percent confidence, at least 43 of 164 treated units have effects on gain above 0.
 # }
 ```

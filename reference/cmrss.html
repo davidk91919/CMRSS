@@ -21,7 +21,7 @@ pval_comb_block() for a block-randomized one."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -178,9 +178,10 @@ a warning of class <code>"cmrss_unused_share_warning"</code>, when the user give
 
 <dt id="arg-nperm">nperm<a class="anchor" aria-label="anchor" href="#arg-nperm"></a></dt>
 <dd><p>Number of simulated random assignments used to approximate
-the randomization distribution. For blocked experiments CMRSS
-uses fastRI's <code>"cpp_pairs"</code> sampler with R's default
-<code>sample.kind = "Rejection"</code>. See <code><a href="assign_block.html">assign_block()</a></code> for details.</p></dd>
+the randomization distribution. CMRSS uses fastRI's <code>"cpp_rule"</code>
+sampler for complete randomization and <code>"cpp_pairs"</code> for blocked
+experiments. Both require R's default <code>sample.kind = "Rejection"</code>
+for random draws. See <code><a href="assign_CRE.html">assign_CRE()</a></code> and <code><a href="assign_block.html">assign_block()</a></code>.</p></dd>
 
 
 <dt id="arg-tol">tol<a class="anchor" aria-label="anchor" href="#arg-tol"></a></dt>
@@ -408,7 +409,7 @@ share of units than the default covers.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cmrss: block-randomized experiment, 233 units, 164 treated</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 500 simulated assignments</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> With 95 percent confidence, at least 42 of 164 treated units have effects on gain above 0.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> With 95 percent confidence, at least 43 of 164 treated units have effects on gain above 0.</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

@@ -112,12 +112,12 @@ helped
 #> cmrss: completely randomized experiment, 200 units, 100 treated
 #> Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100
 #> 1000 simulated assignments
-#> With 97.5 percent confidence, at least 17 of 200 units have effects on y above 0.
+#> With 97.5 percent confidence, at least 14 of 200 units have effects on y above 0.
 harmed
 #> cmrss: completely randomized experiment, 200 units, 100 treated
 #> Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100
 #> 1000 simulated assignments
-#> With 97.5 percent confidence, at least 7 of 200 units have effects on -y above 0.
+#> With 97.5 percent confidence, at least 5 of 200 units have effects on -y above 0.
 n_harmed <- sum(harmed$bounds$lower > 0)
 n_helped <- sum(helped$bounds$lower > 0)
 ```
@@ -128,18 +128,18 @@ bounds the effects of all 200 units, treated and control. It does so by
 bounding the treated units and the control units separately, each at
 half of `alpha`. The other choices, `set = "treat"` and
 `set = "control"`, bound one group at the full `alpha`. Analyzing `-y`,
-we find 7 units with positive effects on $`-y`$, so at least 7 units
-were harmed. Analyzing `y`, we find at least 17 helped units. A helped
-unit was not harmed, so at most $`200 - 17 = 183`$ units could have been
-harmed. These 183 units are every unit not shown to be helped. They
+we find 5 units with positive effects on $`-y`$, so at least 5 units
+were harmed. Analyzing `y`, we find at least 14 helped units. A helped
+unit was not harmed, so at most $`200 - 14 = 186`$ units could have been
+harmed. These 186 units are every unit not shown to be helped. They
 include the harmed units, the unaffected units, and helped units that
 the data could not detect.
 
 With 95 percent confidence, then, the number of harmed units is between
-7 and 183. The true number, 40, lies in that range. The range spans most
+5 and 186. The true number, 40, lies in that range. The range spans most
 of the 200 units, because we never see a unit’s treated and control
 outcomes together. The lower end still answers the council member. At
-least 7 units were made worse off, although the average effect was
+least 5 units were made worse off, although the average effect was
 positive.
 
 Each row of `harmed$bounds` is one effect on $`-y`$. Its column `k`
@@ -153,10 +153,10 @@ b <- harmed$bounds
 first <- b[b$lower > 0, ][1, ]
 first
 #>       k proportion lower
-#> 194 194       0.97   0.1
+#> 196 196       0.98   0.1
 ```
 
-There k = 194, so the count is $`200 - 194 + 1 = 7`$ harmed units.
+There k = 196, so the count is $`200 - 196 + 1 = 5`$ harmed units.
 
 ### Every sorted effect at once
 
@@ -266,14 +266,14 @@ line.](harm_files/figure-html/sim-plot-1.png)
 
 Four readings of the plot, each with the arithmetic behind it:
 
-- The open circle is at k = 184, where the lower bound first rises
-  above 0. The effects at positions 184 through 200 are all above 0, so
-  at least $`200 - 184 + 1 = 17`$ units were helped.
-- The filled circle is at k = 7, the last position where the upper bound
-  is below 0. The effects at positions 1 through 7 are all below 0, so
-  at least 7 units were harmed.
+- The open circle is at k = 187, where the lower bound first rises
+  above 0. The effects at positions 187 through 200 are all above 0, so
+  at least $`200 - 187 + 1 = 14`$ units were helped.
+- The filled circle is at k = 5, the last position where the upper bound
+  is below 0. The effects at positions 1 through 5 are all below 0, so
+  at least 5 units were harmed.
 - Between the circles, each interval from the solid line to the dashed
-  line contains 0. For those 176 positions we cannot tell from these
+  line contains 0. For those 181 positions we cannot tell from these
   data whether the effect is positive, negative, or zero.
 - The grey line is the true sorted effects. It is at $`-3`$ for k = 1 to
   40, at 0 for k = 41 to 100, and at 2 for k = 101 to 200. At every k it
@@ -321,7 +321,7 @@ t_helped
 #> cmrss: block-randomized experiment, 233 units, 164 treated
 #> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
 #> 1000 simulated assignments
-#> With 97.5 percent confidence, at least 62 of 233 units have effects on gain above 0.
+#> With 97.5 percent confidence, at least 63 of 233 units have effects on gain above 0.
 t_harmed
 #> cmrss: block-randomized experiment, 233 units, 164 treated
 #> Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block
@@ -338,10 +338,10 @@ ranks tied outcomes by their order in the data frame. With this many
 ties, a different order of the rows could give somewhat different
 bounds.
 
-With 95 percent confidence, at least 62 teachers gained from the
+With 95 percent confidence, at least 63 teachers gained from the
 program. Analyzing `-gain`, we cannot show that any teacher was harmed.
 A failure to show harm is not evidence that no teacher was harmed. From
-the analysis of `gain`, as many as 233 - 62 = 171 teachers could have
+the analysis of `gain`, as many as 233 - 63 = 170 teachers could have
 been harmed.
 
 The same plot for the teachers, analyzed within sites, shows which
@@ -364,8 +364,8 @@ t_marks <- plot_bounds(t_lower, t_upper, unit = "teachers", zeta = t_helped$s,
 of the professional development program on
 gain.](harm_files/figure-html/teachers-plot-1.png)
 
-The open circle is at k = 172. The lower bound first rises above 0
-there, so at least 233 - 172 + 1 = 62 teachers (27 percent) gained from
+The open circle is at k = 171. The lower bound first rises above 0
+there, so at least 233 - 171 + 1 = 63 teachers (27 percent) gained from
 the program. The bound also says how much they gained. The triangle is
 at k = 200. There the lower bound is 10 points, so the 200th smallest
 effect is at least 10 points. The effects at positions 200 through 233
@@ -396,7 +396,7 @@ no_harm$test
 #> [1] 0
 #> 
 #> $p.value
-#> [1] 0
+#> [1] 0.004
 ```
 
 Many patterns of effects satisfy this null hypothesis. The test computes
@@ -408,11 +408,9 @@ tests the treated and the control units separately and doubles the
 smaller of the two p-values, for the same reason the counts above halved
 `alpha`.
 
-None of the 1000 simulated random assignments produced a test statistic
-as large as the observed one, so the p-value is below 1/1000 = 0.001.
-(cmrss() reports such a p-value as 0.) At the 5 percent level we reject
-the hypothesis that no one was harmed. That agrees with the counts
-above, where we found at least 7 harmed units.
+The p-value is 0.004. At the 5 percent level we reject the hypothesis
+that no one was harmed. That agrees with the counts above, where we
+found at least 5 harmed units.
 
 For the teachers, analyzed within sites:
 
@@ -439,7 +437,7 @@ t_no_harm$test
 The p-value is 1. We do not reject the hypothesis that no teacher was
 harmed. That agrees with the plot, where no upper bound fell below 0. As
 before, a large p-value is not evidence that no teacher was harmed: from
-the analysis of gain, as many as 171 teachers could have been.
+the analysis of gain, as many as 170 teachers could have been.
 
 ### The same test with the package’s p-value functions
 

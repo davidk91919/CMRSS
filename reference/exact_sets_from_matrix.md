@@ -21,4 +21,4 @@ exact_sets_from_matrix(Z, store)
 
 ## Value
 
-As exact_sets_from_indices().
+One column of ranks per assignment, largest first.

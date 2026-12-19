@@ -60,5 +60,5 @@ cnd <- comb_null_dist_cre(n = 20, m = 12, methods.list = methods.list,
                           nperm = 500)
 quantile(cnd, c(0.05, 0.10))
 #>     5%    10% 
-#> 0.0459 0.0874 
+#> 0.0419 0.0800 
 ```

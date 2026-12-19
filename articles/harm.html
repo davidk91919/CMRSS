@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -196,12 +196,12 @@ assignments and 0.01.</p>
 <span><span class="co">#&gt; cmrss: completely randomized experiment, 200 units, 100 treated</span></span>
 <span><span class="co">#&gt; Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100</span></span>
 <span><span class="co">#&gt; 1000 simulated assignments</span></span>
-<span><span class="co">#&gt; With 97.5 percent confidence, at least 17 of 200 units have effects on y above 0.</span></span>
+<span><span class="co">#&gt; With 97.5 percent confidence, at least 14 of 200 units have effects on y above 0.</span></span>
 <span><span class="va">harmed</span></span>
 <span><span class="co">#&gt; cmrss: completely randomized experiment, 200 units, 100 treated</span></span>
 <span><span class="co">#&gt; Polynomial scores with 8 values of zeta from 1.01 to 100: 1.01, 1.58, 2.8, 5.39, 10.88, 22.55, 47.34, 100</span></span>
 <span><span class="co">#&gt; 1000 simulated assignments</span></span>
-<span><span class="co">#&gt; With 97.5 percent confidence, at least 7 of 200 units have effects on -y above 0.</span></span>
+<span><span class="co">#&gt; With 97.5 percent confidence, at least 5 of 200 units have effects on -y above 0.</span></span>
 <span><span class="va">n_harmed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">harmed</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">n_helped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">helped</span><span class="op">$</span><span class="va">bounds</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
 <p>With <code>set = "all"</code>, <code><a href="../reference/cmrss.html">cmrss()</a></code> bounds the
@@ -209,20 +209,20 @@ effects of all 200 units, treated and control. It does so by bounding
 the treated units and the control units separately, each at half of
 <code>alpha</code>. The other choices, <code>set = "treat"</code> and
 <code>set = "control"</code>, bound one group at the full
-<code>alpha</code>. Analyzing <code>-y</code>, we find 7 units with
+<code>alpha</code>. Analyzing <code>-y</code>, we find 5 units with
 positive effects on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math>,
-so at least 7 units were harmed. Analyzing <code>y</code>, we find at
-least 17 helped units. A helped unit was not harmed, so at most
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>17</mn><mo>=</mo><mn>183</mn></mrow><annotation encoding="application/x-tex">200 - 17 = 183</annotation></semantics></math>
-units could have been harmed. These 183 units are every unit not shown
+so at least 5 units were harmed. Analyzing <code>y</code>, we find at
+least 14 helped units. A helped unit was not harmed, so at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>14</mn><mo>=</mo><mn>186</mn></mrow><annotation encoding="application/x-tex">200 - 14 = 186</annotation></semantics></math>
+units could have been harmed. These 186 units are every unit not shown
 to be helped. They include the harmed units, the unaffected units, and
 helped units that the data could not detect.</p>
 <p>With 95 percent confidence, then, the number of harmed units is
-between 7 and 183. The true number, 40, lies in that range. The range
+between 5 and 186. The true number, 40, lies in that range. The range
 spans most of the 200 units, because we never see a unit’s treated and
 control outcomes together. The lower end still answers the council
-member. At least 7 units were made worse off, although the average
+member. At least 5 units were made worse off, although the average
 effect was positive.</p>
 <p>Each row of <code>harmed$bounds</code> is one effect on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math>.
@@ -235,9 +235,9 @@ above 0:</p>
 <span><span class="va">first</span> <span class="op">&lt;-</span> <span class="va">b</span><span class="op">[</span><span class="va">b</span><span class="op">$</span><span class="va">lower</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="op">]</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
 <span><span class="va">first</span></span>
 <span><span class="co">#&gt;       k proportion lower</span></span>
-<span><span class="co">#&gt; 194 194       0.97   0.1</span></span></code></pre></div>
-<p>There k = 194, so the count is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>194</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">200 - 194 + 1 = 7</annotation></semantics></math>
+<span><span class="co">#&gt; 196 196       0.98   0.1</span></span></code></pre></div>
+<p>There k = 196, so the count is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>196</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">200 - 196 + 1 = 5</annotation></semantics></math>
 harmed units.</p>
 <div class="section level3">
 <h3 id="every-sorted-effect-at-once">Every sorted effect at once<a class="anchor" aria-label="anchor" href="#every-sorted-effect-at-once"></a>
@@ -342,16 +342,16 @@ k.</p>
 <p><img src="harm_files/figure-html/sim-plot-1.png" class="r-plt" alt="Lower and upper 95 percent bounds for each of the 200 sorted effects in the simulation, with the true sorted effects as a grey line." width="672"></p>
 <p>Four readings of the plot, each with the arithmetic behind it:</p>
 <ul>
-<li>The open circle is at k = 184, where the lower bound first rises
-above 0. The effects at positions 184 through 200 are all above 0, so at
+<li>The open circle is at k = 187, where the lower bound first rises
+above 0. The effects at positions 187 through 200 are all above 0, so at
 least
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>184</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">200 - 184 + 1 = 17</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>−</mo><mn>187</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">200 - 187 + 1 = 14</annotation></semantics></math>
 units were helped.</li>
-<li>The filled circle is at k = 7, the last position where the upper
-bound is below 0. The effects at positions 1 through 7 are all below 0,
-so at least 7 units were harmed.</li>
+<li>The filled circle is at k = 5, the last position where the upper
+bound is below 0. The effects at positions 1 through 5 are all below 0,
+so at least 5 units were harmed.</li>
 <li>Between the circles, each interval from the solid line to the dashed
-line contains 0. For those 176 positions we cannot tell from these data
+line contains 0. For those 181 positions we cannot tell from these data
 whether the effect is positive, negative, or zero.</li>
 <li>The grey line is the true sorted effects. It is at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math>
@@ -401,7 +401,7 @@ each.</p>
 <span><span class="co">#&gt; cmrss: block-randomized experiment, 233 units, 164 treated</span></span>
 <span><span class="co">#&gt; Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span></span>
 <span><span class="co">#&gt; 1000 simulated assignments</span></span>
-<span><span class="co">#&gt; With 97.5 percent confidence, at least 62 of 233 units have effects on gain above 0.</span></span>
+<span><span class="co">#&gt; With 97.5 percent confidence, at least 63 of 233 units have effects on gain above 0.</span></span>
 <span><span class="va">t_harmed</span></span>
 <span><span class="co">#&gt; cmrss: block-randomized experiment, 233 units, 164 treated</span></span>
 <span><span class="co">#&gt; Polynomial scores with 7 values of zeta in each block, from 1.01 to the size of the block</span></span>
@@ -413,11 +413,11 @@ each.</p>
 <code>gain</code>. <code><a href="../reference/cmrss.html">cmrss()</a></code> ranks tied outcomes by their
 order in the data frame. With this many ties, a different order of the
 rows could give somewhat different bounds.</p>
-<p>With 95 percent confidence, at least 62 teachers gained from the
+<p>With 95 percent confidence, at least 63 teachers gained from the
 program. Analyzing <code>-gain</code>, we cannot show that any teacher
 was harmed. A failure to show harm is not evidence that no teacher was
-harmed. From the analysis of <code>gain</code>, as many as 233 - 62 =
-171 teachers could have been harmed.</p>
+harmed. From the analysis of <code>gain</code>, as many as 233 - 63 =
+170 teachers could have been harmed.</p>
 <p>The same plot for the teachers, analyzed within sites, shows which
 sorted effects we can place above or below 0. These analyses also used
 the default polynomial rank scores. Each site has its own set of values
@@ -431,8 +431,8 @@ in every site.</p>
 <span>                       mark_k <span class="op">=</span> <span class="va">k_example</span>,</span>
 <span>                       ylab <span class="op">=</span> <span class="st">"95% bounds on the k-th smallest effect on gain"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="harm_files/figure-html/teachers-plot-1.png" class="r-plt" alt="Lower and upper 95 percent bounds for each of the 233 sorted effects of the professional development program on gain." width="672"></p>
-<p>The open circle is at k = 172. The lower bound first rises above 0
-there, so at least 233 - 172 + 1 = 62 teachers (27 percent) gained from
+<p>The open circle is at k = 171. The lower bound first rises above 0
+there, so at least 233 - 171 + 1 = 63 teachers (27 percent) gained from
 the program. The bound also says how much they gained. The triangle is
 at k = 200. There the lower bound is 10 points, so the 200th smallest
 effect is at least 10 points. The effects at positions 200 through 233
@@ -468,7 +468,7 @@ is at most 0. In <code><a href="../reference/cmrss.html">cmrss()</a></code> the 
 <span><span class="co">#&gt; [1] 0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $p.value</span></span>
-<span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.004</span></span></code></pre></div>
 <p>Many patterns of effects satisfy this null hypothesis. The test
 computes its p-value under the pattern that makes harm hardest to
 detect, in which no unit’s outcome changes at all. That p-value is
@@ -476,11 +476,9 @@ therefore valid for every pattern in which no one was harmed. With
 <code>set = "all"</code>, <code><a href="../reference/cmrss.html">cmrss()</a></code> tests the treated and the
 control units separately and doubles the smaller of the two p-values,
 for the same reason the counts above halved <code>alpha</code>.</p>
-<p>None of the 1000 simulated random assignments produced a test
-statistic as large as the observed one, so the p-value is below 1/1000 =
-0.001. (cmrss() reports such a p-value as 0.) At the 5 percent level we
-reject the hypothesis that no one was harmed. That agrees with the
-counts above, where we found at least 7 harmed units.</p>
+<p>The p-value is 0.004. At the 5 percent level we reject the hypothesis
+that no one was harmed. That agrees with the counts above, where we
+found at least 5 harmed units.</p>
 <p>For the teachers, analyzed within sites:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">t_no_harm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cmrss.html">cmrss</a></span><span class="op">(</span><span class="op">-</span><span class="va">gain</span> <span class="op">~</span> <span class="va">TxAny</span> <span class="op">|</span> <span class="va">Site</span>, data <span class="op">=</span> <span class="va">electric_teachers</span>,</span>
@@ -502,7 +500,7 @@ counts above, where we found at least 7 harmed units.</p>
 <p>The p-value is 1. We do not reject the hypothesis that no teacher was
 harmed. That agrees with the plot, where no upper bound fell below 0. As
 before, a large p-value is not evidence that no teacher was harmed: from
-the analysis of gain, as many as 171 teachers could have been.</p>
+the analysis of gain, as many as 170 teachers could have been.</p>
 <div class="section level3">
 <h3 id="the-same-test-with-the-packages-p-value-functions">The same test with the package’s p-value functions<a class="anchor" aria-label="anchor" href="#the-same-test-with-the-packages-p-value-functions"></a>
 </h3>
