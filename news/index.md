@@ -767,7 +767,7 @@ combined_stephenson_tests paper passes either argument. Tests are in
 - Speed up stratified runs with many blocks:
   - [`summary_block()`](https://bowers-illinois-edu.github.io/CMRSS/reference/summary_block.md)
     now builds `units.block` via
-    [`split()`](https://rdrr.io/r/base/split.html) (reduces `O(n·B)`
+    [`split()`](https://rdrr.io/r/base/split.html) (reduces `O(n*B)`
     scanning to `O(n)`).
   - Block-randomized chunk generation uses fast paths for common
     small-block cases (e.g., `mb == 1`, `mb == nb - 1`) and an internal

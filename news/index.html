@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CMRSS</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1.9004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -318,7 +318,7 @@
 </ul></li>
 <li>Speed up stratified runs with many blocks:
 <ul><li>
-<code><a href="../reference/summary_block.html">summary_block()</a></code> now builds <code>units.block</code> via <code><a href="https://rdrr.io/r/base/split.html" class="external-link">split()</a></code> (reduces <code>O(n·B)</code> scanning to <code>O(n)</code>).</li>
+<code><a href="../reference/summary_block.html">summary_block()</a></code> now builds <code>units.block</code> via <code><a href="https://rdrr.io/r/base/split.html" class="external-link">split()</a></code> (reduces <code>O(n*B)</code> scanning to <code>O(n)</code>).</li>
 <li>Block-randomized chunk generation uses fast paths for common small-block cases (e.g., <code>mb == 1</code>, <code>mb == nb - 1</code>) and an internal cache for small <code>combn(nb, mb)</code> patterns.</li>
 </ul></li>
 <li>Speed up <code>comb.method = 2</code> null distribution:
