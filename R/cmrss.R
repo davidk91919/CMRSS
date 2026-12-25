@@ -16,13 +16,15 @@
 #'   lower bounds into upper bounds on the original effects: the way to ask
 #'   whether anyone could have been harmed.
 #' @param data A data frame holding the variables in `formula`.
-#' @param quantile Optional proportion above 0 and at most 1. When given,
-#'   `cmrss()` tests whether the effect at that proportion of the units in
-#'   `set` is at most `c`. For example, `quantile = 0.9, set = "treat"` with
-#'   164 treated units tests the floor(0.9 x 164) = 147th smallest of their
-#'   effects. The `k` used is reported in the result. `quantile = 1` tests
-#'   the largest effect; with `-outcome` on the left and `c = 0` it tests the
-#'   null hypothesis that no unit in `set` was harmed.
+#' @param quantile Optional proportion above 0 and at most 1. For `M` units
+#'   in `set`, `cmrss()` tests whether the `k`-th smallest effect is at most
+#'   `c`. It uses the first rank `k` with `k / M >= quantile` and reports
+#'   it in `test$k`. For example, with 164 treated units, `quantile = 0.9`
+#'   and `set = "treat"` give rank 148 because `147/164 < 0.9 < 148/164`.
+#'   A proportion copied from `bounds$proportion` selects its own row.
+#'   A positive proportion below `1 / M` selects the smallest effect.
+#'   `quantile = 1` selects the largest. With `-outcome` on the left and
+#'   `c = 0`, that tests the hypothesis that no unit in `set` was harmed.
 #' @param c The threshold in the tested hypothesis, and the value against
 #'   which `print()` counts bounds.
 #' @param set Which units' effects to bound: `"treat"`, `"control"`, or
@@ -262,9 +264,8 @@ parse_cmrss_formula <- function(formula, data) {
 cmrss_test <- function(y, z, block, quantile, c, set, ml, ml_control, nperm,
                        opt.method, quietly) {
   n <- length(y)
-  # One side: effects among the units coded 1 in zz, with k counted among
-  # them (k_treated) or, when that k is not a treated quantile, p = 1.
-  # `ml` is the list of statistics for that group.
+  # Count ranks among units coded 1 in zz. If the hypothesis places
+  # no restriction on their effects, the group p-value is 1.
   one_side <- function(zz, yy, k_treated, ml) {
     m <- sum(zz)
     if (k_treated < 1) return(1)
@@ -277,21 +278,23 @@ cmrss_test <- function(y, z, block, quantile, c, set, ml, ml_control, nperm,
     })
   }
   size <- switch(set, treat = sum(z), control = n - sum(z), all = n)
-  k <- floor(quantile * size)
-  if (k < 1) {
-    stop(sprintf("quantile = %s of %d units is below the smallest effect.",
-                 format(quantile), size))
+  if (size == 0) {
+    stop("Cannot test a quantile of an empty group.")
   }
+  # Compare the proportions as reported in bounds. Multiplication can
+  # round two requests on opposite sides of a rank to the same number.
+  k <- match(TRUE, seq_len(size) / size >= as.numeric(quantile))
   p <- switch(set,
     treat = one_side(z, y, k, ml),
     control = one_side(1 - z, -y, k, ml_control),
-    # The k-th smallest of all n effects is at most c only if at most n - k
-    # treated and at most n - k control effects exceed c. Each side is tested
-    # and the smaller p-value doubled, the Bonferroni step that
-    # com_conf_quant_larger_cre and com_block_conf_quant_larger use for
-    # set = "all".
+    # If at most n - k effects exceed c, neither group can have more.
+    # Apply the Bonferroni correction to the two group tests.
     all = min(1, 2 * min(one_side(z, y, k - (n - sum(z)), ml),
                          one_side(1 - z, -y, k - sum(z), ml_control)))
   )
-  list(k = k, c = c, p.value = p)
+  # Keep names and dimensions on the reported double, including when
+  # a researcher passes one cell of a table as the requested quantile.
+  reported_k <- quantile
+  reported_k[] <- as.double(k)
+  list(k = reported_k, c = c, p.value = p)
 }

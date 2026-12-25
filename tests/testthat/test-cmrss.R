@@ -139,24 +139,19 @@ test_that("CRE bounds equal com_conf_quant_larger_cre with the same seed", {
   expect_equal(fit$bounds$proportion, (1:15) / 15)
 })
 
-test_that("CRE test: quantile 0.9 of the treated becomes k = n - m + floor(0.9 m)", {
-  # We use c = 1.5 so that the p-value depends on k and on the values of
-  # zeta. With this seed and the default values of zeta, rounded to two
-  # decimals as Jake decided on 2026-12-14, comb_p_val_cre gives 0.262 at
-  # k = 27, 0.132 at k = 28, and 0.054 at k = 29, and with the values of
-  # zeta 2, 5, 15 it gives 0.120 at k = 28. Until 2026-12-13 we used c = 1,
-  # where the p-value is 0.004 at k = 28, at k = 29, and with either set of
-  # values of zeta, so a wrong k or the old default would have passed.
+test_that("the 90th percentile of 15 treated effects is the 14th smallest", {
+  # At c = 1.5 the neighboring ranks give different p-values. Compare
+  # with the same draws and default polynomial scores at the requested rank.
   d <- make_cre()
   set.seed(2)
   fit <- cmrss(y ~ z, data = d, quantile = 0.9, c = 1.5, set = "treat",
                nperm = 500)
   set.seed(2)
-  # comb_p_val_cre counts k over all n units: the floor(0.9 * 15) = 13th
-  # smallest treated effect is the (30 - 15 + 13) = 28th in its numbering.
-  p_by_hand <- comb_p_val_cre(d$z, d$y, k = 28, c = 1.5, poly(degrees_cre()),
+  # 13/15 < 0.9 < 14/15. We allow one treated effect above 1.5,
+  # so comb_p_val_cre needs k = 30 - 1 = 29.
+  p_by_hand <- comb_p_val_cre(d$z, d$y, k = 29, c = 1.5, poly(degrees_cre()),
                               nperm = 500)
-  expect_equal(fit$test$k, 13)
+  expect_equal(fit$test$k, 14)
   expect_equal(fit$test$p.value, p_by_hand)
 })
 
@@ -190,20 +185,20 @@ test_that("SRE bounds equal com_block_conf_quant_larger with the default polynom
   expect_equal(fit$bounds$lower, by_hand)
 })
 
-test_that("SRE test: quantile 0.9 of the treated becomes k = floor(0.9 m)", {
+test_that("the 90th percentile of 16 treated effects across blocks is rank 15", {
   skip_if_not(solver_available("highs"), "HiGHS not available")
   d <- make_sre()
-  m <- sum(d$z)
+  expect_equal(sum(d$z), 16)
   set.seed(5)
   fit <- cmrss(y ~ z | site, data = d, quantile = 0.9, c = 1, set = "treat",
                nperm = 300, opt.method = "ILP_highs")
   set.seed(5)
   ml <- methods_sre()
-  # pval_comb_block counts k over the treated units only.
-  p_by_hand <- pval_comb_block(d$z, d$y, k = floor(0.9 * m), c = 1, d$site,
+  # 14/16 < 0.9 < 15/16. Here we count only treated units.
+  p_by_hand <- pval_comb_block(d$z, d$y, k = 15, c = 1, d$site,
                                ml, null.max = 300, opt.method = "ILP_highs",
                                statistic = FALSE)
-  expect_equal(fit$test$k, floor(0.9 * m))
+  expect_equal(fit$test$k, 15)
   expect_equal(fit$test$p.value, p_by_hand)
 })
 

@@ -1,5 +1,15 @@
 # CMRSS development version
 
+- `cmrss()` now tests the first rank whose proportion in the selected
+  group is at least `quantile`. Previously it rounded the product of
+  `quantile` and the group size down. Among 164 treated units,
+  `quantile = 0.9` now selects rank 148 instead of 147. This can change
+  the p-value. Positive proportions below the first reported proportion
+  now select rank 1. Functions that take an integer rank are unchanged.
+  With `set = "all"`, the new rank can require testing an additional
+  group. CMRSS then draws more assignments before computing the limits,
+  so simulated limits can change even with the same random seed.
+  To reproduce earlier results use the recorded package version.
 - CMRSS now requires R 4.1 or newer and fastRI 0.2.2 or newer.
   For blocked experiments CMRSS uses fastRI's `"cpp_pairs"` sampler
   with R's default `sample.kind = "Rejection"`. At the same seed you

@@ -638,7 +638,7 @@ min_p_multiple_rank_sum <- function(Z, Y, k, c, methods.list, Z.perm = NULL, npe
 #' )
 #'
 #' # Test if the 80th percentile effect is <= 0
-#' k <- floor(0.8 * n)
+#' k <- match(TRUE, seq_len(n) / n >= 0.8)
 #' pval <- comb_p_val_cre(Z, Y, k, c = 0, methods.list, nperm = 1000)
 #'
 #' @seealso \code{\link{pval_comb_block}} for stratified experiments

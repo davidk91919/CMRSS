@@ -30,13 +30,15 @@ whether anyone could have been harmed.}
 
 \item{data}{A data frame holding the variables in \code{formula}.}
 
-\item{quantile}{Optional proportion above 0 and at most 1. When given,
-\code{cmrss()} tests whether the effect at that proportion of the units in
-\code{set} is at most \code{c}. For example, \verb{quantile = 0.9, set = "treat"} with
-164 treated units tests the floor(0.9 x 164) = 147th smallest of their
-effects. The \code{k} used is reported in the result. \code{quantile = 1} tests
-the largest effect; with \code{-outcome} on the left and \code{c = 0} it tests the
-null hypothesis that no unit in \code{set} was harmed.}
+\item{quantile}{Optional proportion above 0 and at most 1. For \code{M} units
+in \code{set}, \code{cmrss()} tests whether the \code{k}-th smallest effect is at most
+\code{c}. It uses the first rank \code{k} with \code{k / M >= quantile} and reports
+it in \code{test$k}. For example, with 164 treated units, \code{quantile = 0.9}
+and \code{set = "treat"} give rank 148 because \verb{147/164 < 0.9 < 148/164}.
+A proportion copied from \code{bounds$proportion} selects its own row.
+A positive proportion below \code{1 / M} selects the smallest effect.
+\code{quantile = 1} selects the largest. With \code{-outcome} on the left and
+\code{c = 0}, that tests the hypothesis that no unit in \code{set} was harmed.}
 
 \item{c}{The threshold in the tested hypothesis, and the value against
 which \code{print()} counts bounds.}

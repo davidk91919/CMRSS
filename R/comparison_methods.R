@@ -399,8 +399,12 @@ ci_lower_quantile_generalize <- function(Z, Y, N, k_vec = ceiling(c(0.6, 0.7, 0.
 #' Y <- electric_teachers$gain
 #'
 #' # Using Stephenson statistic with s = 6
+#' proportions <- seq_along(Z) / length(Z)
+#' ranks <- vapply(c(0.7, 0.8, 0.9), function(q) {
+#'   match(TRUE, proportions >= q)
+#' }, integer(1))
 #' result <- method_caughey(Z, Y,
-#'                          k_vec = floor(c(0.7, 0.8, 0.9) * length(Z)),
+#'                          k_vec = ranks,
 #'                          method.list = list(name = "Stephenson", s = 6),
 #'                          nperm = 10000,
 #'                          alpha = 0.05)
@@ -524,9 +528,13 @@ method_chen_li <- function(Z, Y, N, k_vec,
 #' n <- length(Z)
 #'
 #' # Using Berger-Boos approach
+#' proportions <- seq_len(n) / n
+#' ranks <- vapply(c(0.6, 0.7, 0.8, 0.9), function(q) {
+#'   match(TRUE, proportions >= q)
+#' }, integer(1))
 #' result <- method_berger_boos(Z, Y,
 #'                              N = n,
-#'                              k_vec = floor(c(0.6, 0.7, 0.8, 0.9) * n),
+#'                              k_vec = ranks,
 #'                              treat.method.list = list(name = "Stephenson", s = 6),
 #'                              control.method.list = list(name = "Stephenson", s = 6),
 #'                              nperm = 10000,

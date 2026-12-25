@@ -39,6 +39,18 @@ at <https://bowers-illinois-edu.github.io/CMRSS/>.
 library(CMRSS)
 ```
 
+## Which effect does `cmrss()` test?
+
+With `quantile = 0.9`, `cmrss()` tests whether the 90th percentile of
+the individual effects in `set` is at most `c`. For example, among 164
+treated units the first rank at or above 90% is 148 because
+`147/164 < 0.9 < 148/164`. At `c = 0` we test whether at most
+`164 - 148 = 16` treated units benefited.
+
+For a group of size `M`, the first rank `k` with `k / M >= quantile`
+appears in `fit$test$k`. You can reuse any value in
+`fit$bounds$proportion` to test the effect at that rank.
+
 ## Quick Start: Stratified Randomized Experiments
 
 ```r
@@ -67,8 +79,9 @@ methods.list.all[[1]] <- lapply(1:s, function(i) list(name = "Wilcoxon", scale =
 
 # Test H0: the k-th smallest effect among the treated units is at most c.
 # pval_comb_block counts k over the treated units, so 1 <= k <= sum(Z).
-# k = floor(0.9 * sum(Z)) asks about the 90th percentile of treated effects.
-k <- floor(0.9 * sum(Z))
+# Among 25 treated units, 22/25 < 0.9 < 23/25, so we test rank 23.
+m <- sum(Z)
+k <- match(TRUE, seq_len(m) / m >= 0.9)
 c <- 0
 
 # Compute p-value using HiGHS solver
@@ -167,8 +180,10 @@ methods.list.all <- list(
 )
 
 # Test H0: the 90th percentile of the treated units' effects is at most 0.
-# k counts treated units, so it must lie between 1 and sum(Z).
-result <- pval_comb_block(Z, Y, k = floor(0.9 * sum(Z)), c = 0,
+# Among 16 treated units, 14/16 < 0.9 < 15/16, so we test rank 15.
+m <- sum(Z)
+k <- match(TRUE, seq_len(m) / m >= 0.9)
+result <- pval_comb_block(Z, Y, k = k, c = 0,
                           block, methods.list.all,
                           opt.method = "ILP_highs")
 cat("P-value:", result["p.value"], "\n")

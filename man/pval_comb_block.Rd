@@ -52,8 +52,8 @@ stratified rank sum statistic.}
 permutations for approximating the randomization distribution of
 the rank sum statistic.}
 
-\item{statistic}{logical; if TRUE (default), also prints the
-combined stratified rank sum statistic.}
+\item{statistic}{If TRUE (default), also return the combined stratified
+rank sum statistic.}
 
 \item{opt.method}{Optimization method. Options include:
 \itemize{
@@ -78,14 +78,10 @@ The p-value (and test statistic) for testing the specified
 null hypothesis of interest.
 }
 \description{
-Obtain the combined stratified rank sum statistic and combined p-value for
-testing the treated-only null hypothesis
-\eqn{H_{k,c}^{\mathrm{treat}}}: at least \eqn{k} of the \eqn{m = \sum_i Z_i}
-treated units have individual treatment effect at least \eqn{c} (greater
-alternative), or the analogous less / two-sided variants. The quantile
-index \eqn{k} ranges over \eqn{1, \ldots, m}; values outside that range
-make the underlying LP coverage constraint \eqn{p = m - k} infeasible and
-raise an error.
+Test whether the \eqn{k}-th smallest effect among the \eqn{m} treated
+units is at most \eqn{c}. Under this null hypothesis, at least \eqn{k}
+treated units have effects at or below \eqn{c}. Equivalently, at most
+\eqn{m-k} treated units have effects above \eqn{c}.
 }
 \section{When HiGHS does not reach an optimum}{
 
@@ -125,8 +121,9 @@ for (j in seq_along(r.vec)) {
   })
 }
 
-# Test if the 90th percentile treated-only effect is <= 0
-k <- floor(0.9 * sum(Z))
+# Test whether the 90th percentile among treated units is at most zero.
+m <- sum(Z)
+k <- match(TRUE, seq_len(m) / m >= 0.9)
 result <- pval_comb_block(Z, Y, k, c = 0, block, methods.list.all,
                           opt.method = "ILP", null.max = 10000)
 print(result)

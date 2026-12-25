@@ -220,7 +220,7 @@ test_that("with set = 'all' the p-value doubles the smaller of a p-value for tre
   set.seed(14)
   fit <- suppressWarnings(cmrss(y_cont ~ z, data = d, quantile = 0.9, tied_share = 0.6,
                                 tied_share_highest = 0.8, nperm = 300, tol = 1))
-  # k = floor(0.9 * 30) = 27 of the 30 effects. cmrss() tests the treated
+  # k = 0.9 * 30 = 27 of the 30 effects. cmrss() tests the treated
   # units and then the control units, so the direct calls draw the same
   # assignments in that order.
   set.seed(14)

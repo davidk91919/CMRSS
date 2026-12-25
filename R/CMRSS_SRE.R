@@ -870,14 +870,10 @@ com_null_dist_block_stratum <- function(Z, block, methods.list.all,
 #' Combined test statistic and combined p-value for randomization test
 #' for quantiles of individual treatment effects (treated-only)
 #'
-#' Obtain the combined stratified rank sum statistic and combined p-value for
-#' testing the treated-only null hypothesis
-#' \eqn{H_{k,c}^{\mathrm{treat}}}: at least \eqn{k} of the \eqn{m = \sum_i Z_i}
-#' treated units have individual treatment effect at least \eqn{c} (greater
-#' alternative), or the analogous less / two-sided variants. The quantile
-#' index \eqn{k} ranges over \eqn{1, \ldots, m}; values outside that range
-#' make the underlying LP coverage constraint \eqn{p = m - k} infeasible and
-#' raise an error.
+#' Test whether the \eqn{k}-th smallest effect among the \eqn{m} treated
+#' units is at most \eqn{c}. Under this null hypothesis, at least \eqn{k}
+#' treated units have effects at or below \eqn{c}. Equivalently, at most
+#' \eqn{m-k} treated units have effects above \eqn{c}.
 #'
 #' @param Z An \eqn{n} dimensional treatment assignment vector.
 #' @param Y An \eqn{n} dimensional observed outcome vector.
@@ -901,8 +897,8 @@ com_null_dist_block_stratum <- function(Z, block, methods.list.all,
 #' @param null.max A positive integer representing the number of
 #'   permutations for approximating the randomization distribution of
 #'   the rank sum statistic.
-#' @param statistic logical; if TRUE (default), also prints the
-#'   combined stratified rank sum statistic.
+#' @param statistic If TRUE (default), also return the combined stratified
+#'   rank sum statistic.
 #' @param opt.method Optimization method. Options include:
 #'   \itemize{
 #'     \item "ILP_gurobi": Integer linear programming with Gurobi solver
@@ -959,8 +955,9 @@ com_null_dist_block_stratum <- function(Z, block, methods.list.all,
 #'   })
 #' }
 #'
-#' # Test if the 90th percentile treated-only effect is <= 0
-#' k <- floor(0.9 * sum(Z))
+#' # Test whether the 90th percentile among treated units is at most zero.
+#' m <- sum(Z)
+#' k <- match(TRUE, seq_len(m) / m >= 0.9)
 #' result <- pval_comb_block(Z, Y, k, c = 0, block, methods.list.all,
 #'                           opt.method = "ILP", null.max = 10000)
 #' print(result)
@@ -1007,7 +1004,8 @@ pval_comb_block <- function(Z, Y, k, c,
     stop(sprintf(paste0(
       "k = %s, but pval_comb_block() tests the k-th smallest effect among ",
       "the treated units, so k must be between 1 and sum(Z) = %d. ",
-      "For the 90th percentile of treated effects use k = floor(0.9 * sum(Z)). ",
+      "For the 90th percentile of treated effects, use the first k ",
+      "with k / sum(Z) >= 0.9. ",
       "For quantiles of all units' effects use ",
       "com_block_conf_quant_larger(set = \"all\")."),
       format(k), m

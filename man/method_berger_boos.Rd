@@ -77,9 +77,13 @@ Y <- electric_teachers$gain
 n <- length(Z)
 
 # Using Berger-Boos approach
+proportions <- seq_len(n) / n
+ranks <- vapply(c(0.6, 0.7, 0.8, 0.9), function(q) {
+  match(TRUE, proportions >= q)
+}, integer(1))
 result <- method_berger_boos(Z, Y,
                              N = n,
-                             k_vec = floor(c(0.6, 0.7, 0.8, 0.9) * n),
+                             k_vec = ranks,
                              treat.method.list = list(name = "Stephenson", s = 6),
                              control.method.list = list(name = "Stephenson", s = 6),
                              nperm = 10000,

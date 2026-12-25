@@ -182,8 +182,8 @@ test_that("each group's default polynomial scores use its own fastRI draws", {
     set.seed(11)
     A <- draw(500)
     B <- draw(500)
-    # The 13th of 15 control effects corresponds to k = 28 of 30.
-    p <- comb_p_val_cre(1 - z, -y, 28, 0, methods(b), Z.perm = A, nperm = 500)
+    # The 14th of 15 control effects corresponds to k = 29 of 30.
+    p <- comb_p_val_cre(1 - z, -y, 29, 0, methods(b), Z.perm = A, nperm = 500)
     lower <- com_conf_quant_larger_cre(1 - z, -y, methods(b), Z.perm = B, tol = 0.1)
     set.seed(11)
     fit <- cmrss(y ~ z, data.frame(y, z), set = "control", quantile = 0.9,
