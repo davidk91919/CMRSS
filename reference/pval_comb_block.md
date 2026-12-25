@@ -1,13 +1,9 @@
 # Combined test statistic and combined p-value for randomization test for quantiles of individual treatment effects (treated-only)
 
-Obtain the combined stratified rank sum statistic and combined p-value
-for testing the treated-only null hypothesis
-\\H\_{k,c}^{\mathrm{treat}}\\: at least \\k\\ of the \\m = \sum_i Z_i\\
-treated units have individual treatment effect at least \\c\\ (greater
-alternative), or the analogous less / two-sided variants. The quantile
-index \\k\\ ranges over \\1, \ldots, m\\; values outside that range make
-the underlying LP coverage constraint \\p = m - k\\ infeasible and raise
-an error.
+Test whether the \\k\\-th smallest effect among the \\m\\ treated units
+is at most \\c\\. Under this null hypothesis, at least \\k\\ treated
+units have effects at or below \\c\\. Equivalently, at most \\m-k\\
+treated units have effects above \\c\\.
 
 ## Usage
 
@@ -76,8 +72,8 @@ pval_comb_block(
 
 - statistic:
 
-  logical; if TRUE (default), also prints the combined stratified rank
-  sum statistic.
+  If TRUE (default), also return the combined stratified rank sum
+  statistic.
 
 - opt.method:
 
@@ -152,8 +148,9 @@ for (j in seq_along(r.vec)) {
   })
 }
 
-# Test if the 90th percentile treated-only effect is <= 0
-k <- floor(0.9 * sum(Z))
+# Test whether the 90th percentile among treated units is at most zero.
+m <- sum(Z)
+k <- match(TRUE, seq_len(m) / m >= 0.9)
 result <- pval_comb_block(Z, Y, k, c = 0, block, methods.list.all,
                           opt.method = "ILP", null.max = 10000)
 print(result)

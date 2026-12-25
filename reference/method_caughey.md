@@ -80,8 +80,12 @@ Z <- electric_teachers$TxAny
 Y <- electric_teachers$gain
 
 # Using Stephenson statistic with s = 6
+proportions <- seq_along(Z) / length(Z)
+ranks <- vapply(c(0.7, 0.8, 0.9), function(q) {
+  match(TRUE, proportions >= q)
+}, integer(1))
 result <- method_caughey(Z, Y,
-                         k_vec = floor(c(0.7, 0.8, 0.9) * length(Z)),
+                         k_vec = ranks,
                          method.list = list(name = "Stephenson", s = 6),
                          nperm = 10000,
                          alpha = 0.05)

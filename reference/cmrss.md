@@ -52,13 +52,15 @@ cmrss(
 
 - quantile:
 
-  Optional proportion above 0 and at most 1. When given, `cmrss()` tests
-  whether the effect at that proportion of the units in `set` is at most
-  `c`. For example, `quantile = 0.9, set = "treat"` with 164 treated
-  units tests the floor(0.9 x 164) = 147th smallest of their effects.
-  The `k` used is reported in the result. `quantile = 1` tests the
-  largest effect; with `-outcome` on the left and `c = 0` it tests the
-  null hypothesis that no unit in `set` was harmed.
+  Optional proportion above 0 and at most 1. For `M` units in `set`,
+  `cmrss()` tests whether the `k`-th smallest effect is at most `c`. It
+  uses the first rank `k` with `k / M >= quantile` and reports it in
+  `test$k`. For example, with 164 treated units, `quantile = 0.9` and
+  `set = "treat"` give rank 148 because `147/164 < 0.9 < 148/164`. A
+  proportion copied from `bounds$proportion` selects its own row. A
+  positive proportion below `1 / M` selects the smallest effect.
+  `quantile = 1` selects the largest. With `-outcome` on the left and
+  `c = 0`, that tests the hypothesis that no unit in `set` was harmed.
 
 - c:
 

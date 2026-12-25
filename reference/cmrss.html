@@ -99,13 +99,15 @@ whether anyone could have been harmed.</p></dd>
 
 
 <dt id="arg-quantile">quantile<a class="anchor" aria-label="anchor" href="#arg-quantile"></a></dt>
-<dd><p>Optional proportion above 0 and at most 1. When given,
-<code>cmrss()</code> tests whether the effect at that proportion of the units in
-<code>set</code> is at most <code>c</code>. For example, <code>quantile = 0.9, set = "treat"</code> with
-164 treated units tests the floor(0.9 x 164) = 147th smallest of their
-effects. The <code>k</code> used is reported in the result. <code>quantile = 1</code> tests
-the largest effect; with <code>-outcome</code> on the left and <code>c = 0</code> it tests the
-null hypothesis that no unit in <code>set</code> was harmed.</p></dd>
+<dd><p>Optional proportion above 0 and at most 1. For <code>M</code> units
+in <code>set</code>, <code>cmrss()</code> tests whether the <code>k</code>-th smallest effect is at most
+<code>c</code>. It uses the first rank <code>k</code> with <code>k / M &gt;= quantile</code> and reports
+it in <code>test$k</code>. For example, with 164 treated units, <code>quantile = 0.9</code>
+and <code>set = "treat"</code> give rank 148 because <code>147/164 &lt; 0.9 &lt; 148/164</code>.
+A proportion copied from <code>bounds$proportion</code> selects its own row.
+A positive proportion below <code>1 / M</code> selects the smallest effect.
+<code>quantile = 1</code> selects the largest. With <code>-outcome</code> on the left and
+<code>c = 0</code>, that tests the hypothesis that no unit in <code>set</code> was harmed.</p></dd>
 
 
 <dt id="arg-c">c<a class="anchor" aria-label="anchor" href="#arg-c"></a></dt>
